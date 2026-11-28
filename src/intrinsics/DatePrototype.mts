@@ -47,6 +47,7 @@ import {
   YearFromTime,
   F, R,
   CreateTemporalInstant,
+  ValidateStringOption,
   Throw,
   NanosecondsPerMillisecond,
   NanosecondsPerMinute,
@@ -716,14 +717,8 @@ function* DateProto_toPrimitive([hint = Value.undefined]: Arguments, { thisValue
   if (!(O instanceof ObjectValue)) {
     return Throw.TypeError('$1 is not a $2 object', O, 'Date');
   }
-  let tryFirst: 'string' | 'number';
-  if (hint instanceof JSStringValue && (hint.stringValue() === 'string' || hint.stringValue() === 'default')) {
-    tryFirst = 'string';
-  } else if (hint instanceof JSStringValue && hint.stringValue() === 'number') {
-    tryFirst = 'number';
-  } else {
-    return Throw.TypeError('Invalid hint: $1', hint);
-  }
+  const hintString = Q(yield* ValidateStringOption(hint, 'reject', ['string', 'number', 'default'] as const, 'required'));
+  const tryFirst = hintString === 'number' ? 'number' : 'string';
   return Q(yield* OrdinaryToPrimitive(O, tryFirst));
 }
 

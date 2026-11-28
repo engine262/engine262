@@ -39,6 +39,7 @@ import {
   ToString,
   ToUint32,
   StringCreate,
+  ValidateStringOption,
   Throw,
   Yield,
   F, R,
@@ -302,15 +303,7 @@ function* StringProto_normalize([form = Value.undefined]: Arguments, { thisValue
   const O = thisValue;
   Q(RequireObjectCoercible(O));
   const S = Q(yield* ToString(O));
-  let f: string;
-  if (form === Value.undefined) {
-    f = 'NFC';
-  } else {
-    f = Q(yield* ToString(form));
-  }
-  if (f !== 'NFC' && f !== 'NFD' && f !== 'NFKC' && f !== 'NFKD') {
-    return Throw.RangeError('Invalid normalization form');
-  }
+  const f = Q(yield* ValidateStringOption(form, 'coerce', ['NFC', 'NFD', 'NFKC', 'NFKD'] as const, Value('NFC')));
   const ns = Unicode.str_normalization(S, f);
   return Value(ns);
 }

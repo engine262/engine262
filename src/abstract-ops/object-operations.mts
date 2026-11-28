@@ -1,5 +1,6 @@
 import {
   Descriptor,
+  BooleanValue,
   JSStringValue,
   Value,
   ObjectValue,
@@ -32,6 +33,7 @@ import {
   IsExtensible,
   IsPropertyKey,
   SameValue,
+  ToBoolean,
   ToLength,
   ToObject,
   ToString,
@@ -615,6 +617,143 @@ export function GetOptionsObject(options: Value) {
     return options;
   }
   return Throw.TypeError('$1 is not an object', options);
+}
+
+/** https://tc39.es/ecma262/#sec-getbooleanoption */
+export function GetBooleanOption(
+  options: ObjectValue,
+  propertyKey: PropertyKeyValue | string,
+  typeMismatchHandling: 'coerce' | 'reject',
+  defaultValue: boolean | 'required',
+): PlainEvaluator<boolean>;
+export function GetBooleanOption(
+  options: ObjectValue,
+  propertyKey: PropertyKeyValue | string,
+  typeMismatchHandling: 'coerce' | 'reject',
+  defaultValue: undefined,
+): PlainEvaluator<boolean | undefined>;
+export function GetBooleanOption(
+  options: ObjectValue,
+  propertyKey: PropertyKeyValue | string,
+  typeMismatchHandling: 'coerce' | 'reject',
+  defaultValue: boolean | undefined | 'required',
+): PlainEvaluator<boolean | undefined>;
+export function* GetBooleanOption(
+  options: ObjectValue,
+  propertyKey: PropertyKeyValue | string,
+  typeMismatchHandling: 'coerce' | 'reject',
+  defaultValue: boolean | undefined | 'required',
+): PlainEvaluator<boolean | undefined> {
+  const value = Q(yield* Get(options, propertyKey));
+  if (value === Value.undefined) {
+    if (defaultValue === 'required') return Throw.TypeError('option $1 is required', propertyKey);
+    return defaultValue;
+  }
+  if (typeMismatchHandling === 'reject' && !(value instanceof BooleanValue)) {
+    return Throw.TypeError('Expected $1 but got $2', 'a Boolean', value);
+  }
+  return ToBoolean(value);
+}
+
+/** https://tc39.es/ecma262/#sec-getstringoption */
+export function GetStringOption<T extends string>(
+  options: ObjectValue,
+  propertyKey: PropertyKeyValue | string,
+  typeMismatchHandling: 'coerce' | 'reject',
+  allowedValues: readonly T[],
+  defaultValue: JSStringValue | 'required',
+): PlainEvaluator<T>;
+export function GetStringOption<T extends string>(
+  options: ObjectValue,
+  propertyKey: PropertyKeyValue | string,
+  typeMismatchHandling: 'coerce' | 'reject',
+  allowedValues: readonly T[],
+  defaultValue: undefined,
+): PlainEvaluator<T | undefined>;
+export function GetStringOption(
+  options: ObjectValue,
+  propertyKey: PropertyKeyValue | string,
+  typeMismatchHandling: 'coerce' | 'reject',
+  allowedValues: 'any',
+  defaultValue: JSStringValue | 'required',
+): PlainEvaluator<string>;
+export function GetStringOption(
+  options: ObjectValue,
+  propertyKey: PropertyKeyValue | string,
+  typeMismatchHandling: 'coerce' | 'reject',
+  allowedValues: 'any',
+  defaultValue: undefined,
+): PlainEvaluator<string | undefined>;
+export function GetStringOption<T extends string>(
+  options: ObjectValue,
+  propertyKey: PropertyKeyValue | string,
+  typeMismatchHandling: 'coerce' | 'reject',
+  allowedValues: 'any' | readonly T[],
+  defaultValue: JSStringValue | undefined | 'required',
+): PlainEvaluator<string | undefined>;
+export function* GetStringOption<T extends string>(
+  options: ObjectValue,
+  propertyKey: PropertyKeyValue | string,
+  typeMismatchHandling: 'coerce' | 'reject',
+  allowedValues: 'any' | readonly T[],
+  defaultValue: JSStringValue | undefined | 'required',
+): PlainEvaluator<string | undefined> {
+  const value = Q(yield* Get(options, propertyKey));
+  return yield* ValidateStringOption(value, typeMismatchHandling, allowedValues, defaultValue);
+}
+
+/** https://tc39.es/ecma262/#sec-validatestringoption */
+export function ValidateStringOption<T extends string>(
+  value: Value,
+  typeMismatchHandling: 'coerce' | 'reject',
+  allowedValues: readonly T[],
+  defaultValue: JSStringValue | 'required',
+): PlainEvaluator<T>;
+export function ValidateStringOption<T extends string>(
+  value: Value,
+  typeMismatchHandling: 'coerce' | 'reject',
+  allowedValues: readonly T[],
+  defaultValue: undefined,
+): PlainEvaluator<T | undefined>;
+export function ValidateStringOption(
+  value: Value,
+  typeMismatchHandling: 'coerce' | 'reject',
+  allowedValues: 'any',
+  defaultValue: JSStringValue | 'required',
+): PlainEvaluator<string>;
+export function ValidateStringOption(
+  value: Value,
+  typeMismatchHandling: 'coerce' | 'reject',
+  allowedValues: 'any',
+  defaultValue: undefined,
+): PlainEvaluator<string | undefined>;
+export function ValidateStringOption<T extends string>(
+  value: Value,
+  typeMismatchHandling: 'coerce' | 'reject',
+  allowedValues: 'any' | readonly T[],
+  defaultValue: JSStringValue | undefined | 'required',
+): PlainEvaluator<string | undefined>;
+export function* ValidateStringOption<T extends string>(
+  value: Value,
+  typeMismatchHandling: 'coerce' | 'reject',
+  allowedValues: 'any' | readonly T[],
+  defaultValue: JSStringValue | undefined | 'required',
+): PlainEvaluator<string | undefined> {
+  if (value === Value.undefined) {
+    if (defaultValue === 'required') return Throw.TypeError('Expected $1 but got $2', 'a String', value);
+    if (defaultValue === undefined) return undefined;
+    return defaultValue.stringValue() as T;
+  }
+  if (typeMismatchHandling === 'reject' && !(value instanceof JSStringValue)) {
+    return Throw.TypeError('Expected $1 but got $2', 'a String', value);
+  }
+  value = Value(Q(yield* ToString(value)));
+  const stringValue = value.stringValue();
+  if (allowedValues !== 'any' && !allowedValues.includes(stringValue as T)) {
+    if (typeMismatchHandling === 'reject') return Throw.TypeError('Expected $1 but got $2', 'an allowed String', Value(stringValue));
+    return Throw.RangeError('Expected $1 but got $2', 'an allowed String', Value(stringValue));
+  }
+  return stringValue as T;
 }
 
 /** https://tc39.es/ecma262/#sec-SetterThatIgnoresPrototypeProperties */

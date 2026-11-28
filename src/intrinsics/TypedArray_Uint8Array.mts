@@ -7,35 +7,33 @@ import {
 import { assignProps } from './bootstrap.mts';
 import { F } from '#self';
 import {
-  Assert, CodePointsToString, CreateDataPropertyOrThrow, EnsureCompletion, Get, GetValueFromBuffer, JSStringValue, NumberValue, ObjectValue, OrdinaryObjectCreate, Q, R, Realm, RequireInternalSlot, SetValueInBuffer, StringPad, surroundingAgent, ThrowCompletion, ToBoolean, TypedArrayLength, UndefinedValue, X, type ArrayBufferObject, type PlainCompletion, type ValueCompletion,
+  Assert, CodePointsToString, CreateDataPropertyOrThrow, EnsureCompletion, GetValueFromBuffer, JSStringValue, NumberValue, OrdinaryObjectCreate, Q, R, Realm, RequireInternalSlot, SetValueInBuffer, StringPad, surroundingAgent, ThrowCompletion, TypedArrayLength, X, type ArrayBufferObject, type PlainCompletion, type ValueCompletion,
   Throw,
   IsImmutableBuffer,
+  GetBooleanOption,
+  GetOptionsObject,
+  GetStringOption,
+  type ValueEvaluator,
 } from '#self';
 
 /** https://tc39.es/ecma262/#sec-uint8array.prototype.tobase64 */
-function* Uint8ArrayProto_toBase64([options = Value.undefined]: Arguments, { thisValue }: FunctionCallContext) {
+function* Uint8ArrayProto_toBase64([options = Value.undefined]: Arguments, { thisValue }: FunctionCallContext): ValueEvaluator {
   const O = thisValue;
   Q(ValidateUint8Array(O));
   __ts_cast__<TypedArrayObject>(O);
   const opts = Q(GetOptionsObject(options));
-  let alphabet = Q(yield* Get(opts, 'alphabet'));
-  if (alphabet instanceof UndefinedValue) {
-    alphabet = Value('base64');
-  }
-  if (!(alphabet instanceof JSStringValue) || (alphabet.stringValue() !== 'base64' && alphabet.stringValue() !== 'base64url')) {
-    return Throw.TypeError('Invalid alphabet');
-  }
-  const omitPadding = ToBoolean(Q(yield* Get(opts, 'omitPadding')));
+  const alphabet = Q(yield* GetStringOption(opts, 'alphabet', 'reject', ['base64', 'base64url'] as const, Value('base64')));
+  const omitPadding = Q(yield* GetBooleanOption(opts, 'omitPadding', 'coerce', false));
   const toEncode = Q(GetUint8ArrayBytes(O));
   let outAscii: string;
-  if (alphabet.stringValue() === 'base64') {
+  if (alphabet === 'base64') {
     // Let outAscii be the sequence of code points which results from encoding toEncode according to the base64 encoding specified in section 4 of RFC 4648. Padding is included if and only if omitPadding is false.
     outAscii = btoa_polyfill(String.fromCharCode(...toEncode));
     if (omitPadding) {
       outAscii = outAscii.replace(/=/g, '');
     }
   } else {
-    Assert(alphabet.stringValue() === 'base64url');
+    Assert(alphabet === 'base64url');
     // Let outAscii be the sequence of code points which results from encoding toEncode according to the base64url encoding specified in section 5 of RFC 4648. Padding is included if and only if omitPadding is false.
     outAscii = btoa_polyfill(String.fromCharCode(...toEncode)).replace(/\+/g, '-').replace(/\//g, '_');
     if (omitPadding) {
@@ -66,29 +64,9 @@ function* Uint8Array_fromBase64([string = Value.undefined, options = Value.undef
     return Throw.TypeError('$1 is not a string', string);
   }
   const opts = Q(GetOptionsObject(options));
-  let alphabet = Q(yield* Get(opts, 'alphabet'));
-  if (alphabet instanceof UndefinedValue) {
-    alphabet = Value('base64');
-  }
-  if (!(alphabet instanceof JSStringValue)) {
-    return Throw.TypeError('Invalid alphabet');
-  }
-  const alphabetStr = alphabet.stringValue();
-  if (alphabetStr !== 'base64' && alphabetStr !== 'base64url') {
-    return Throw.TypeError('Invalid alphabet');
-  }
-  let lastChunkHandling = Q(yield* Get(opts, 'lastChunkHandling'));
-  if (lastChunkHandling instanceof UndefinedValue) {
-    lastChunkHandling = Value('loose');
-  }
-  if (!(lastChunkHandling instanceof JSStringValue)) {
-    return Throw.TypeError('Invalid lastChunkHandling');
-  }
-  const lastChunkHandlingStr = lastChunkHandling.stringValue();
-  if ((lastChunkHandlingStr !== 'loose' && lastChunkHandlingStr !== 'strict' && lastChunkHandlingStr !== 'stop-before-partial')) {
-    return Throw.TypeError('Invalid lastChunkHandling');
-  }
-  const result = FromBase64(string.stringValue(), alphabetStr, lastChunkHandlingStr);
+  const alphabet = Q(yield* GetStringOption(opts, 'alphabet', 'reject', ['base64', 'base64url'] as const, Value('base64')));
+  const lastChunkHandling = Q(yield* GetStringOption(opts, 'lastChunkHandling', 'reject', ['loose', 'strict', 'stop-before-partial'] as const, Value('loose')));
+  const result = FromBase64(string.stringValue(), alphabet, lastChunkHandling);
   if (result.Error) {
     Throw(result.Error);
   }
@@ -114,31 +92,11 @@ function* Uint8ArrayProto_setFromBase64([string = Value.undefined, options = Val
     return Throw.TypeError('$1 is not a string', string);
   }
   const opts = Q(GetOptionsObject(options));
-  let alphabet = Q(yield* Get(opts, 'alphabet'));
-  if (alphabet instanceof UndefinedValue) {
-    alphabet = Value('base64');
-  }
-  if (!(alphabet instanceof JSStringValue)) {
-    return Throw.TypeError('Invalid alphabet');
-  }
-  const alphabetStr = alphabet.stringValue();
-  if (alphabetStr !== 'base64' && alphabetStr !== 'base64url') {
-    return Throw.TypeError('Invalid alphabet');
-  }
-  let lastChunkHandling = Q(yield* Get(opts, 'lastChunkHandling'));
-  if (lastChunkHandling instanceof UndefinedValue) {
-    lastChunkHandling = Value('loose');
-  }
-  if (!(lastChunkHandling instanceof JSStringValue)) {
-    return Throw.TypeError('Invalid lastChunkHandling');
-  }
-  const lastChunkHandlingStr = lastChunkHandling.stringValue();
-  if ((lastChunkHandlingStr !== 'loose' && lastChunkHandlingStr !== 'strict' && lastChunkHandlingStr !== 'stop-before-partial')) {
-    return Throw.TypeError('Invalid lastChunkHandling');
-  }
+  const alphabet = Q(yield* GetStringOption(opts, 'alphabet', 'reject', ['base64', 'base64url'] as const, Value('base64')));
+  const lastChunkHandling = Q(yield* GetStringOption(opts, 'lastChunkHandling', 'reject', ['loose', 'strict', 'stop-before-partial'] as const, Value('loose')));
   const taRecord = Q(ValidateTypedArrayBounds(into as TypedArrayObject, 'seq-cst'));
   const byteLength = TypedArrayLength(taRecord);
-  const result = FromBase64(string.stringValue(), alphabetStr, lastChunkHandlingStr, byteLength);
+  const result = FromBase64(string.stringValue(), alphabet, lastChunkHandling, byteLength);
   const bytes = result.Bytes;
   const written = bytes.length;
   Assert(written <= byteLength);
@@ -413,17 +371,6 @@ function FromHex(string: string, maxLength = 2 ** 53 - 1): Record {
     bytes.push(byte);
   }
   return { Read: read, Bytes: bytes, Error: undefined };
-}
-
-/** https://tc39.es/ecma262/#sec-getoptionsobject */
-function GetOptionsObject(options: Value) {
-  if (options instanceof UndefinedValue) {
-    return OrdinaryObjectCreate(Value.null);
-  }
-  if (options instanceof ObjectValue) {
-    return options;
-  }
-  return Throw.TypeError('$1 is not an object', options);
 }
 
 export function bootstrapUint8Array(realmRec: Realm) {

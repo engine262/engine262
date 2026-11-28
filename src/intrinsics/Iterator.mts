@@ -8,7 +8,6 @@ import {
 } from '../completion.mts';
 import { __ts_cast__, type Mutable } from '../utils/language.mts';
 import {
-  JSStringValue,
   ObjectValue,
   type PropertyKeyValue,
   UndefinedValue,
@@ -17,7 +16,7 @@ import {
   type FunctionCallContext,
   wellKnownSymbols,
 } from '../value.mts';
-import { type IteratorZipMode, IteratorZip } from '../abstract-ops/iterator-operations.mts';
+import { IteratorZip } from '../abstract-ops/iterator-operations.mts';
 import { bootstrapConstructor } from './bootstrap.mts';
 import { surroundingAgent } from '#self';
 import {
@@ -44,6 +43,7 @@ import {
   Throw,
   type YieldEvaluator,
   GetOptionsObject,
+  GetStringOption,
 } from '#self';
 
 
@@ -135,18 +135,7 @@ function* Iterator_zip([iterables = Value.undefined, _options = Value.undefined]
   }
   const options = Q(GetOptionsObject(_options));
 
-  const modeOption = Q(yield* Get(options, 'mode'));
-  let mode: IteratorZipMode;
-  if (modeOption === Value.undefined) mode = 'shortest';
-  else if (!(modeOption instanceof JSStringValue)) {
-    return Throw.TypeError('Iterator.zip mode must be one of "shortest", "longest", or "strict"');
-  } else {
-    const modeString = modeOption.stringValue();
-    if (modeString !== 'shortest' && modeString !== 'longest' && modeString !== 'strict') {
-      return Throw.TypeError('Iterator.zip mode must be one of "shortest", "longest", or "strict"');
-    }
-    mode = modeString;
-  }
+  const mode = Q(yield* GetStringOption(options, 'mode', 'reject', ['shortest', 'longest', 'strict'] as const, Value('shortest')));
 
   let paddingOption: Value = Value.undefined;
   if (mode === 'longest') {
@@ -218,18 +207,7 @@ function* Iterator_zipKeyed([iterables = Value.undefined, _options = Value.undef
   }
   const options = Q(GetOptionsObject(_options));
 
-  const modeOption = Q(yield* Get(options, 'mode'));
-  let mode: IteratorZipMode;
-  if (modeOption === Value.undefined) mode = 'shortest';
-  else if (!(modeOption instanceof JSStringValue)) {
-    return Throw.TypeError('Iterator.zipKeyed mode must be one of "shortest", "longest", or "strict"');
-  } else {
-    const modeString = modeOption.stringValue();
-    if (modeString !== 'shortest' && modeString !== 'longest' && modeString !== 'strict') {
-      return Throw.TypeError('Iterator.zipKeyed mode must be one of "shortest", "longest", or "strict"');
-    }
-    mode = modeString;
-  }
+  const mode = Q(yield* GetStringOption(options, 'mode', 'reject', ['shortest', 'longest', 'strict'] as const, Value('shortest')));
 
   let paddingOption: Value = Value.undefined;
   if (mode === 'longest') {
