@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 
 export default defineConfig({
   server: {
@@ -7,7 +7,7 @@ export default defineConfig({
     },
   },
   test: {
-    exclude: ['website/lib/**'],
+    exclude: [...configDefaults.exclude, 'website/lib/**'],
     coverage: {
       provider: 'v8',
       reportsDirectory: 'coverage/inspector/',
