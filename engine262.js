@@ -1,5 +1,5 @@
 /*!
- * engine262 0.0.1 64bd5fce7763f2492757a95a5c759c013673ff8a
+ * engine262 0.0.1 d532715a663ddb65e98e77177fcd49530bbee8c1
  *
  * Copyright (c) 2018 engine262 Contributors
  * 
@@ -34918,7 +34918,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     }
     const partialDate = _partialDate;
     fields = CalendarMergeFields(calendar, fields, partialDate);
-    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions instanceof Completion) {
       if (_resolvedOptions instanceof AbruptCompletion) return _resolvedOptions;
       _resolvedOptions = _resolvedOptions.Value;
@@ -35153,7 +35153,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _plainDate26 = _plainDate26.Value;
     }
     const plainDate = _plainDate26;
-    /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions2 instanceof Completion) {
       if (_resolvedOptions2 instanceof AbruptCompletion) return _resolvedOptions2;
       _resolvedOptions2 = _resolvedOptions2.Value;
@@ -35372,7 +35372,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     let offsetOption;
     if (item instanceof ObjectValue) {
       if (isTemporalZonedDateTimeObject(item)) {
-        /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject$1(options);
+        /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject(options);
         /* ReturnIfAbrupt */if (_resolvedOptions instanceof Completion) {
           if (_resolvedOptions instanceof AbruptCompletion) return _resolvedOptions;
           _resolvedOptions = _resolvedOptions.Value;
@@ -35417,7 +35417,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       const fields = _fields;
       timeZone = fields.TimeZone;
       offsetString = fields.OffsetString;
-      /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject$1(options);
+      /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject(options);
       /* ReturnIfAbrupt */if (_resolvedOptions2 instanceof Completion) {
         if (_resolvedOptions2 instanceof AbruptCompletion) return _resolvedOptions2;
         _resolvedOptions2 = _resolvedOptions2.Value;
@@ -35488,7 +35488,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
           matchBehaviour = 'match-exactly';
         }
       }
-      /* ReturnIfAbrupt */let _resolvedOptions3 = GetOptionsObject$1(options);
+      /* ReturnIfAbrupt */let _resolvedOptions3 = GetOptionsObject(options);
       /* ReturnIfAbrupt */if (_resolvedOptions3 instanceof Completion) {
         if (_resolvedOptions3 instanceof AbruptCompletion) return _resolvedOptions3;
         _resolvedOptions3 = _resolvedOptions3.Value;
@@ -35723,7 +35723,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     if (zonedDateTime.Calendar !== other.Calendar) {
       return Throw.RangeError('Calendars are not equal');
     }
-    /* ReturnIfAbrupt */let _resolvedOptions4 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions4 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions4 instanceof Completion) {
       if (_resolvedOptions4 instanceof AbruptCompletion) return _resolvedOptions4;
       _resolvedOptions4 = _resolvedOptions4.Value;
@@ -35798,7 +35798,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     if (operation === 'subtract') {
       duration = CreateNegatedTemporalDuration(duration);
     }
-    /* ReturnIfAbrupt */let _resolvedOptions5 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions5 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions5 instanceof Completion) {
       if (_resolvedOptions5 instanceof AbruptCompletion) return _resolvedOptions5;
       _resolvedOptions5 = _resolvedOptions5.Value;
@@ -35868,7 +35868,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
   function* ToTemporalDate(item, options = Value.undefined) {
     if (item instanceof ObjectValue) {
       if (isTemporalPlainDateObject(item)) {
-        /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject$1(options);
+        /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject(options);
         /* ReturnIfAbrupt */if (_resolvedOptions instanceof Completion) {
           if (_resolvedOptions instanceof AbruptCompletion) return _resolvedOptions;
           _resolvedOptions = _resolvedOptions.Value;
@@ -35891,7 +35891,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       }
       if (isTemporalZonedDateTimeObject(item)) {
         const isoDateTime = GetISODateTimeFor(item.TimeZone, item.EpochNanoseconds);
-        /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject$1(options);
+        /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject(options);
         /* ReturnIfAbrupt */if (_resolvedOptions2 instanceof Completion) {
           if (_resolvedOptions2 instanceof AbruptCompletion) return _resolvedOptions2;
           _resolvedOptions2 = _resolvedOptions2.Value;
@@ -35913,7 +35913,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
         return _temp4;
       }
       if (isTemporalPlainDateTimeObject(item)) {
-        /* ReturnIfAbrupt */let _resolvedOptions3 = GetOptionsObject$1(options);
+        /* ReturnIfAbrupt */let _resolvedOptions3 = GetOptionsObject(options);
         /* ReturnIfAbrupt */if (_resolvedOptions3 instanceof Completion) {
           if (_resolvedOptions3 instanceof AbruptCompletion) return _resolvedOptions3;
           _resolvedOptions3 = _resolvedOptions3.Value;
@@ -35946,7 +35946,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
         _fields = _fields.Value;
       }
       const fields = _fields;
-      /* ReturnIfAbrupt */let _resolvedOptions4 = GetOptionsObject$1(options);
+      /* ReturnIfAbrupt */let _resolvedOptions4 = GetOptionsObject(options);
       /* ReturnIfAbrupt */if (_resolvedOptions4 instanceof Completion) {
         if (_resolvedOptions4 instanceof AbruptCompletion) return _resolvedOptions4;
         _resolvedOptions4 = _resolvedOptions4.Value;
@@ -35990,7 +35990,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _calendarType = _calendarType.Value;
     }
     const calendarType = _calendarType;
-    /* ReturnIfAbrupt */let _resolvedOptions5 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions5 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions5 instanceof Completion) {
       if (_resolvedOptions5 instanceof AbruptCompletion) return _resolvedOptions5;
       _resolvedOptions5 = _resolvedOptions5.Value;
@@ -36176,7 +36176,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     if (temporalDate.Calendar !== other.Calendar) {
       return Throw.RangeError('Calendars are not equal');
     }
-    /* ReturnIfAbrupt */let _resolvedOptions6 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions6 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions6 instanceof Completion) {
       if (_resolvedOptions6 instanceof AbruptCompletion) return _resolvedOptions6;
       _resolvedOptions6 = _resolvedOptions6.Value;
@@ -36256,7 +36256,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _dateDuration = _dateDuration.Value;
     }
     const dateDuration = _dateDuration;
-    /* ReturnIfAbrupt */let _resolvedOptions7 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions7 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions7 instanceof Completion) {
       if (_resolvedOptions7 instanceof AbruptCompletion) return _resolvedOptions7;
       _resolvedOptions7 = _resolvedOptions7.Value;
@@ -36437,7 +36437,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     const millisecond = partialTime.Millisecond ?? plainTime.Time.Millisecond;
     const microsecond = partialTime.Microsecond ?? plainTime.Time.Microsecond;
     const nanosecond = partialTime.Nanosecond ?? plainTime.Time.Nanosecond;
-    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions instanceof Completion) {
       if (_resolvedOptions instanceof AbruptCompletion) return _resolvedOptions;
       _resolvedOptions = _resolvedOptions.Value;
@@ -36512,7 +36512,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
         _temp3 = _temp3.Value;
       }
     } else {
-      /* ReturnIfAbrupt */let _temp4 = GetOptionsObject$1(roundTo);
+      /* ReturnIfAbrupt */let _temp4 = GetOptionsObject(roundTo);
       /* ReturnIfAbrupt */if (_temp4 instanceof Completion) {
         if (_temp4 instanceof AbruptCompletion) return _temp4;
         _temp4 = _temp4.Value;
@@ -36584,7 +36584,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _plainTime12 = _plainTime12.Value;
     }
     const plainTime = _plainTime12;
-    /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions2 instanceof Completion) {
       if (_resolvedOptions2 instanceof AbruptCompletion) return _resolvedOptions2;
       _resolvedOptions2 = _resolvedOptions2.Value;
@@ -36859,7 +36859,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     let result;
     if (item instanceof ObjectValue) {
       if (isTemporalPlainTimeObject(item)) {
-        /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject$1(options);
+        /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject(options);
         /* ReturnIfAbrupt */if (_resolvedOptions instanceof Completion) {
           if (_resolvedOptions instanceof AbruptCompletion) return _resolvedOptions;
           _resolvedOptions = _resolvedOptions.Value;
@@ -36881,7 +36881,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
         return _temp2;
       }
       if (isTemporalPlainDateTimeObject(item)) {
-        /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject$1(options);
+        /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject(options);
         /* ReturnIfAbrupt */if (_resolvedOptions2 instanceof Completion) {
           if (_resolvedOptions2 instanceof AbruptCompletion) return _resolvedOptions2;
           _resolvedOptions2 = _resolvedOptions2.Value;
@@ -36904,7 +36904,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       }
       if (isTemporalZonedDateTimeObject(item)) {
         const isoDateTime = GetISODateTimeFor(item.TimeZone, item.EpochNanoseconds);
-        /* ReturnIfAbrupt */let _resolvedOptions3 = GetOptionsObject$1(options);
+        /* ReturnIfAbrupt */let _resolvedOptions3 = GetOptionsObject(options);
         /* ReturnIfAbrupt */if (_resolvedOptions3 instanceof Completion) {
           if (_resolvedOptions3 instanceof AbruptCompletion) return _resolvedOptions3;
           _resolvedOptions3 = _resolvedOptions3.Value;
@@ -36931,7 +36931,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
         _result = _result.Value;
       }
       const result2 = _result;
-      /* ReturnIfAbrupt */let _resolvedOptions4 = GetOptionsObject$1(options);
+      /* ReturnIfAbrupt */let _resolvedOptions4 = GetOptionsObject(options);
       /* ReturnIfAbrupt */if (_resolvedOptions4 instanceof Completion) {
         if (_resolvedOptions4 instanceof AbruptCompletion) return _resolvedOptions4;
         _resolvedOptions4 = _resolvedOptions4.Value;
@@ -36961,7 +36961,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       const parseResult = _parseResult;
       /* Assert */ /* node:coverage ignore next */if (!(parseResult.Time !== 'start-of-day')) throw new Assert.Error("parseResult.Time !== 'start-of-day'");
       result = parseResult.Time;
-      /* ReturnIfAbrupt */let _resolvedOptions5 = GetOptionsObject$1(options);
+      /* ReturnIfAbrupt */let _resolvedOptions5 = GetOptionsObject(options);
       /* ReturnIfAbrupt */if (_resolvedOptions5 instanceof Completion) {
         if (_resolvedOptions5 instanceof AbruptCompletion) return _resolvedOptions5;
         _resolvedOptions5 = _resolvedOptions5.Value;
@@ -37281,7 +37281,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _other2 = _other2.Value;
     }
     const other = _other2;
-    /* ReturnIfAbrupt */let _resolvedOptions6 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions6 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions6 instanceof Completion) {
       if (_resolvedOptions6 instanceof AbruptCompletion) return _resolvedOptions6;
       _resolvedOptions6 = _resolvedOptions6.Value;
@@ -37409,7 +37409,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
   function* ToTemporalDateTime(item, options = Value.undefined) {
     if (item instanceof ObjectValue) {
       if (isTemporalPlainDateTimeObject(item)) {
-        /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject$1(options);
+        /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject(options);
         /* ReturnIfAbrupt */if (_resolvedOptions instanceof Completion) {
           if (_resolvedOptions instanceof AbruptCompletion) return _resolvedOptions;
           _resolvedOptions = _resolvedOptions.Value;
@@ -37432,7 +37432,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       }
       if (isTemporalZonedDateTimeObject(item)) {
         const isoDateTime = GetISODateTimeFor(item.TimeZone, item.EpochNanoseconds);
-        /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject$1(options);
+        /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject(options);
         /* ReturnIfAbrupt */if (_resolvedOptions2 instanceof Completion) {
           if (_resolvedOptions2 instanceof AbruptCompletion) return _resolvedOptions2;
           _resolvedOptions2 = _resolvedOptions2.Value;
@@ -37454,7 +37454,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
         return _temp4;
       }
       if (isTemporalPlainDateObject(item)) {
-        /* ReturnIfAbrupt */let _resolvedOptions3 = GetOptionsObject$1(options);
+        /* ReturnIfAbrupt */let _resolvedOptions3 = GetOptionsObject(options);
         /* ReturnIfAbrupt */if (_resolvedOptions3 instanceof Completion) {
           if (_resolvedOptions3 instanceof AbruptCompletion) return _resolvedOptions3;
           _resolvedOptions3 = _resolvedOptions3.Value;
@@ -37483,7 +37483,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
         _fields = _fields.Value;
       }
       const fields = _fields;
-      /* ReturnIfAbrupt */let _resolvedOptions4 = GetOptionsObject$1(options);
+      /* ReturnIfAbrupt */let _resolvedOptions4 = GetOptionsObject(options);
       /* ReturnIfAbrupt */if (_resolvedOptions4 instanceof Completion) {
         if (_resolvedOptions4 instanceof AbruptCompletion) return _resolvedOptions4;
         _resolvedOptions4 = _resolvedOptions4.Value;
@@ -37520,7 +37520,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _calendarType = _calendarType.Value;
     }
     const calendarType = _calendarType;
-    /* ReturnIfAbrupt */let _resolvedOptions5 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions5 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions5 instanceof Completion) {
       if (_resolvedOptions5 instanceof AbruptCompletion) return _resolvedOptions5;
       _resolvedOptions5 = _resolvedOptions5.Value;
@@ -37708,7 +37708,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     if (dateTime.Calendar !== other.Calendar) {
       return Throw.RangeError('Calendars are not equal');
     }
-    /* ReturnIfAbrupt */let _resolvedOptions6 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions6 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions6 instanceof Completion) {
       if (_resolvedOptions6 instanceof AbruptCompletion) return _resolvedOptions6;
       _resolvedOptions6 = _resolvedOptions6.Value;
@@ -37764,7 +37764,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     if (operation === 'subtract') {
       duration = CreateNegatedTemporalDuration(duration);
     }
-    /* ReturnIfAbrupt */let _resolvedOptions7 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions7 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions7 instanceof Completion) {
       if (_resolvedOptions7 instanceof AbruptCompletion) return _resolvedOptions7;
       _resolvedOptions7 = _resolvedOptions7.Value;
@@ -37917,7 +37917,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
         _temp2 = _temp2.Value;
       }
     } else {
-      /* ReturnIfAbrupt */let _temp3 = GetOptionsObject$1(roundTo);
+      /* ReturnIfAbrupt */let _temp3 = GetOptionsObject(roundTo);
       /* ReturnIfAbrupt */if (_temp3 instanceof Completion) {
         if (_temp3 instanceof AbruptCompletion) return _temp3;
         _temp3 = _temp3.Value;
@@ -38010,7 +38010,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _instant9 = _instant9.Value;
     }
     const instant = _instant9;
-    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions instanceof Completion) {
       if (_resolvedOptions instanceof AbruptCompletion) return _resolvedOptions;
       _resolvedOptions = _resolvedOptions.Value;
@@ -38415,7 +38415,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _other2 = _other2.Value;
     }
     const other = _other2;
-    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions instanceof Completion) {
       if (_resolvedOptions instanceof AbruptCompletion) return _resolvedOptions;
       _resolvedOptions = _resolvedOptions.Value;
@@ -38954,7 +38954,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     }
     const partialZonedDateTime = _partialZonedDateTime;
     fields = CalendarMergeFields(calendar, fields, partialZonedDateTime);
-    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions instanceof Completion) {
       if (_resolvedOptions instanceof AbruptCompletion) return _resolvedOptions;
       _resolvedOptions = _resolvedOptions.Value;
@@ -39200,7 +39200,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
         _temp10 = _temp10.Value;
       }
     } else {
-      /* ReturnIfAbrupt */let _temp11 = GetOptionsObject$1(roundTo);
+      /* ReturnIfAbrupt */let _temp11 = GetOptionsObject(roundTo);
       /* ReturnIfAbrupt */if (_temp11 instanceof Completion) {
         if (_temp11 instanceof AbruptCompletion) return _temp11;
         _temp11 = _temp11.Value;
@@ -39349,7 +39349,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _zonedDateTime34 = _zonedDateTime34.Value;
     }
     const zonedDateTime = _zonedDateTime34;
-    /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions2 instanceof Completion) {
       if (_resolvedOptions2 instanceof AbruptCompletion) return _resolvedOptions2;
       _resolvedOptions2 = _resolvedOptions2.Value;
@@ -39502,7 +39502,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
         _temp20 = _temp20.Value;
       }
     } else {
-      /* ReturnIfAbrupt */let _temp21 = GetOptionsObject$1(directionParam);
+      /* ReturnIfAbrupt */let _temp21 = GetOptionsObject(directionParam);
       /* ReturnIfAbrupt */if (_temp21 instanceof Completion) {
         if (_temp21 instanceof AbruptCompletion) return _temp21;
         _temp21 = _temp21.Value;
@@ -41222,7 +41222,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     }
     const partialDateTime = _partialDateTime;
     fields = CalendarMergeFields(calendar, fields, partialDateTime);
-    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions instanceof Completion) {
       if (_resolvedOptions instanceof AbruptCompletion) return _resolvedOptions;
       _resolvedOptions = _resolvedOptions.Value;
@@ -41377,7 +41377,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
         _temp4 = _temp4.Value;
       }
     } else {
-      /* ReturnIfAbrupt */let _temp5 = GetOptionsObject$1(roundTo);
+      /* ReturnIfAbrupt */let _temp5 = GetOptionsObject(roundTo);
       /* ReturnIfAbrupt */if (_temp5 instanceof Completion) {
         if (_temp5 instanceof AbruptCompletion) return _temp5;
         _temp5 = _temp5.Value;
@@ -41473,7 +41473,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _plainDateTime30 = _plainDateTime30.Value;
     }
     const plainDateTime = _plainDateTime30;
-    /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions2 instanceof Completion) {
       if (_resolvedOptions2 instanceof AbruptCompletion) return _resolvedOptions2;
       _resolvedOptions2 = _resolvedOptions2.Value;
@@ -41577,7 +41577,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _timeZone = _timeZone.Value;
     }
     const timeZone = _timeZone;
-    /* ReturnIfAbrupt */let _resolvedOptions3 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions3 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions3 instanceof Completion) {
       if (_resolvedOptions3 instanceof AbruptCompletion) return _resolvedOptions3;
       _resolvedOptions3 = _resolvedOptions3.Value;
@@ -49476,7 +49476,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
   GroupBy.section = 'https://tc39.es/ecma262/#sec-groupby';
 
   /** https://tc39.es/proposal-temporal/#sec-getoptionsobject */
-  function GetOptionsObject$1(options) {
+  function GetOptionsObject(options) {
     if (options instanceof UndefinedValue) {
       return OrdinaryObjectCreate(Value.null);
     }
@@ -49485,7 +49485,63 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     }
     return Throw.TypeError('$1 is not an object', options);
   }
-  GetOptionsObject$1.section = 'https://tc39.es/proposal-temporal/#sec-getoptionsobject';
+  GetOptionsObject.section = 'https://tc39.es/proposal-temporal/#sec-getoptionsobject';
+
+  /** https://tc39.es/ecma262/#sec-getbooleanoption */
+
+  function* GetBooleanOption(options, propertyKey, typeMismatchHandling, defaultValue) {
+    /* ReturnIfAbrupt */let _value2 = yield* Get(options, propertyKey);
+    /* ReturnIfAbrupt */if (_value2 instanceof Completion) {
+      if (_value2 instanceof AbruptCompletion) return _value2;
+      _value2 = _value2.Value;
+    }
+    const value = _value2;
+    if (value === Value.undefined) {
+      if (defaultValue === 'required') return Throw.TypeError('option $1 is required', propertyKey);
+      return defaultValue;
+    }
+    if (typeMismatchHandling === 'reject' && !(value instanceof BooleanValue)) {
+      return Throw.TypeError('Expected $1 but got $2', 'a Boolean', value);
+    }
+    return ToBoolean(value);
+  }
+
+  /** https://tc39.es/ecma262/#sec-getstringoption */
+
+  function* GetStringOption(options, propertyKey, typeMismatchHandling, allowedValues, defaultValue) {
+    /* ReturnIfAbrupt */let _value3 = yield* Get(options, propertyKey);
+    /* ReturnIfAbrupt */if (_value3 instanceof Completion) {
+      if (_value3 instanceof AbruptCompletion) return _value3;
+      _value3 = _value3.Value;
+    }
+    const value = _value3;
+    return yield* ValidateStringOption(value, typeMismatchHandling, allowedValues, defaultValue);
+  }
+
+  /** https://tc39.es/ecma262/#sec-validatestringoption */
+
+  function* ValidateStringOption(value, typeMismatchHandling, allowedValues, defaultValue) {
+    if (value === Value.undefined) {
+      if (defaultValue === 'required') return Throw.TypeError('Expected $1 but got $2', 'a String', value);
+      if (defaultValue === undefined) return undefined;
+      return defaultValue.stringValue();
+    }
+    if (typeMismatchHandling === 'reject' && !(value instanceof JSStringValue)) {
+      return Throw.TypeError('Expected $1 but got $2', 'a String', value);
+    }
+    /* ReturnIfAbrupt */let _temp11 = yield* ToString(value);
+    /* ReturnIfAbrupt */if (_temp11 instanceof Completion) {
+      if (_temp11 instanceof AbruptCompletion) return _temp11;
+      _temp11 = _temp11.Value;
+    }
+    value = Value(_temp11);
+    const stringValue = value.stringValue();
+    if (allowedValues !== 'any' && !allowedValues.includes(stringValue)) {
+      if (typeMismatchHandling === 'reject') return Throw.TypeError('Expected $1 but got $2', 'an allowed String', Value(stringValue));
+      return Throw.RangeError('Expected $1 but got $2', 'an allowed String', Value(stringValue));
+    }
+    return stringValue;
+  }
 
   /** https://tc39.es/ecma262/#sec-SetterThatIgnoresPrototypeProperties */
   function* SetterThatIgnoresPrototypeProperties(thisValue, home, propertyKey, value) {
@@ -49509,16 +49565,16 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     const desc = _desc4;
     // 4. If desc is undefined, then
     if (!desc) {
-      /* ReturnIfAbrupt */let _temp11 = yield* CreateDataPropertyOrThrow(thisValue, propertyKey, value);
-      /* ReturnIfAbrupt */if (_temp11 instanceof Completion) {
-        if (_temp11 instanceof AbruptCompletion) return _temp11;
-        _temp11 = _temp11.Value;
-      }
-    } else {
-      /* ReturnIfAbrupt */let _temp12 = yield* Set$1(thisValue, propertyKey, value, true);
+      /* ReturnIfAbrupt */let _temp12 = yield* CreateDataPropertyOrThrow(thisValue, propertyKey, value);
       /* ReturnIfAbrupt */if (_temp12 instanceof Completion) {
         if (_temp12 instanceof AbruptCompletion) return _temp12;
         _temp12 = _temp12.Value;
+      }
+    } else {
+      /* ReturnIfAbrupt */let _temp13 = yield* Set$1(thisValue, propertyKey, value, true);
+      /* ReturnIfAbrupt */if (_temp13 instanceof Completion) {
+        if (_temp13 instanceof AbruptCompletion) return _temp13;
+        _temp13 = _temp13.Value;
       }
     }
     return undefined;
@@ -52803,7 +52859,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
         _temp3 = _temp3.Value;
       }
     } else {
-      /* ReturnIfAbrupt */let _temp4 = GetOptionsObject$1(roundTo);
+      /* ReturnIfAbrupt */let _temp4 = GetOptionsObject(roundTo);
       /* ReturnIfAbrupt */if (_temp4 instanceof Completion) {
         if (_temp4 instanceof AbruptCompletion) return _temp4;
         _temp4 = _temp4.Value;
@@ -52984,7 +53040,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
         _temp8 = _temp8.Value;
       }
     } else {
-      /* ReturnIfAbrupt */let _temp9 = GetOptionsObject$1(totalOf);
+      /* ReturnIfAbrupt */let _temp9 = GetOptionsObject(totalOf);
       /* ReturnIfAbrupt */if (_temp9 instanceof Completion) {
         if (_temp9 instanceof AbruptCompletion) return _temp9;
         _temp9 = _temp9.Value;
@@ -53076,7 +53132,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _duration18 = _duration18.Value;
     }
     const duration = _duration18;
-    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions instanceof Completion) {
       if (_resolvedOptions instanceof AbruptCompletion) return _resolvedOptions;
       _resolvedOptions = _resolvedOptions.Value;
@@ -53325,7 +53381,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _yDurationLike2 = _yDurationLike2.Value;
     }
     const yDurationLike = _yDurationLike2;
-    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions instanceof Completion) {
       if (_resolvedOptions instanceof AbruptCompletion) return _resolvedOptions;
       _resolvedOptions = _resolvedOptions.Value;
@@ -54767,7 +54823,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     }
     const partialMonthDay = _partialMonthDay;
     fields = CalendarMergeFields(calendar, fields, partialMonthDay);
-    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions instanceof Completion) {
       if (_resolvedOptions instanceof AbruptCompletion) return _resolvedOptions;
       _resolvedOptions = _resolvedOptions.Value;
@@ -54831,7 +54887,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _plainMonthDay6 = _plainMonthDay6.Value;
     }
     const plainMonthDay = _plainMonthDay6;
-    /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions2 instanceof Completion) {
       if (_resolvedOptions2 instanceof AbruptCompletion) return _resolvedOptions2;
       _resolvedOptions2 = _resolvedOptions2.Value;
@@ -55005,7 +55061,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
   function* ToTemporalMonthDay(item, options = Value.undefined) {
     if (item instanceof ObjectValue) {
       if (isTemporalPlainMonthDayObject(item)) {
-        /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject$1(options);
+        /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject(options);
         /* ReturnIfAbrupt */if (_resolvedOptions instanceof Completion) {
           if (_resolvedOptions instanceof AbruptCompletion) return _resolvedOptions;
           _resolvedOptions = _resolvedOptions.Value;
@@ -55038,7 +55094,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
         _fields = _fields.Value;
       }
       const fields = _fields;
-      /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject$1(options);
+      /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject(options);
       /* ReturnIfAbrupt */if (_resolvedOptions2 instanceof Completion) {
         if (_resolvedOptions2 instanceof AbruptCompletion) return _resolvedOptions2;
         _resolvedOptions2 = _resolvedOptions2.Value;
@@ -55082,7 +55138,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _calendarType = _calendarType.Value;
     }
     const calendarType = _calendarType;
-    /* ReturnIfAbrupt */let _resolvedOptions3 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions3 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions3 instanceof Completion) {
       if (_resolvedOptions3 instanceof AbruptCompletion) return _resolvedOptions3;
       _resolvedOptions3 = _resolvedOptions3.Value;
@@ -55363,7 +55419,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     }
     const partialYearMonth = _partialYearMonth;
     fields = CalendarMergeFields(calendar, fields, partialYearMonth);
-    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions instanceof Completion) {
       if (_resolvedOptions instanceof AbruptCompletion) return _resolvedOptions;
       _resolvedOptions = _resolvedOptions.Value;
@@ -55483,7 +55539,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _plainYearMonth15 = _plainYearMonth15.Value;
     }
     const plainYearMonth = _plainYearMonth15;
-    /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions2 instanceof Completion) {
       if (_resolvedOptions2 instanceof AbruptCompletion) return _resolvedOptions2;
       _resolvedOptions2 = _resolvedOptions2.Value;
@@ -55677,7 +55733,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
   function* ToTemporalYearMonth(item, options = Value.undefined) {
     if (item instanceof ObjectValue) {
       if (isTemporalPlainYearMonthObject(item)) {
-        /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject$1(options);
+        /* ReturnIfAbrupt */let _resolvedOptions = GetOptionsObject(options);
         /* ReturnIfAbrupt */if (_resolvedOptions instanceof Completion) {
           if (_resolvedOptions instanceof AbruptCompletion) return _resolvedOptions;
           _resolvedOptions = _resolvedOptions.Value;
@@ -55710,7 +55766,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
         _fields = _fields.Value;
       }
       const fields = _fields;
-      /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject$1(options);
+      /* ReturnIfAbrupt */let _resolvedOptions2 = GetOptionsObject(options);
       /* ReturnIfAbrupt */if (_resolvedOptions2 instanceof Completion) {
         if (_resolvedOptions2 instanceof AbruptCompletion) return _resolvedOptions2;
         _resolvedOptions2 = _resolvedOptions2.Value;
@@ -55754,7 +55810,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _calendarType = _calendarType.Value;
     }
     const calendarType = _calendarType;
-    /* ReturnIfAbrupt */let _resolvedOptions3 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions3 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions3 instanceof Completion) {
       if (_resolvedOptions3 instanceof AbruptCompletion) return _resolvedOptions3;
       _resolvedOptions3 = _resolvedOptions3.Value;
@@ -55862,7 +55918,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     if (calendar !== other.Calendar) {
       return Throw.RangeError('PlainYearMonth calendars do not match');
     }
-    /* ReturnIfAbrupt */let _resolvedOptions4 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions4 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions4 instanceof Completion) {
       if (_resolvedOptions4 instanceof AbruptCompletion) return _resolvedOptions4;
       _resolvedOptions4 = _resolvedOptions4.Value;
@@ -55958,7 +56014,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       duration = CreateNegatedTemporalDuration(duration);
     }
     const internalDuration = ToInternalDurationRecord(duration);
-    /* ReturnIfAbrupt */let _resolvedOptions5 = GetOptionsObject$1(options);
+    /* ReturnIfAbrupt */let _resolvedOptions5 = GetOptionsObject(options);
     /* ReturnIfAbrupt */if (_resolvedOptions5 instanceof Completion) {
       if (_resolvedOptions5 instanceof AbruptCompletion) return _resolvedOptions5;
       _resolvedOptions5 = _resolvedOptions5.Value;
@@ -64412,14 +64468,13 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     if (!(O instanceof ObjectValue)) {
       return Throw.TypeError('$1 is not a $2 object', O, 'Date');
     }
-    let tryFirst;
-    if (hint instanceof JSStringValue && (hint.stringValue() === 'string' || hint.stringValue() === 'default')) {
-      tryFirst = 'string';
-    } else if (hint instanceof JSStringValue && hint.stringValue() === 'number') {
-      tryFirst = 'number';
-    } else {
-      return Throw.TypeError('Invalid hint: $1', hint);
+    /* ReturnIfAbrupt */let _hintString = yield* ValidateStringOption(hint, 'reject', ['string', 'number', 'default'], 'required');
+    /* ReturnIfAbrupt */if (_hintString instanceof Completion) {
+      if (_hintString instanceof AbruptCompletion) return _hintString;
+      _hintString = _hintString.Value;
     }
+    const hintString = _hintString;
+    const tryFirst = hintString === 'number' ? 'number' : 'string';
     return yield* OrdinaryToPrimitive(O, tryFirst);
   }
   DateProto_toPrimitive.section = 'https://tc39.es/ecma262/#sec-date.prototype-@@toprimitive';
@@ -65524,28 +65579,18 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     if (!(iterables instanceof ObjectValue)) {
       return Throw.TypeError('$1 is not an object', iterables);
     }
-    /* ReturnIfAbrupt */let _options2 = GetOptionsObject$1(_options);
+    /* ReturnIfAbrupt */let _options2 = GetOptionsObject(_options);
     /* ReturnIfAbrupt */if (_options2 instanceof Completion) {
       if (_options2 instanceof AbruptCompletion) return _options2;
       _options2 = _options2.Value;
     }
     const options = _options2;
-    /* ReturnIfAbrupt */let _modeOption = yield* Get(options, 'mode');
-    /* ReturnIfAbrupt */if (_modeOption instanceof Completion) {
-      if (_modeOption instanceof AbruptCompletion) return _modeOption;
-      _modeOption = _modeOption.Value;
+    /* ReturnIfAbrupt */let _mode = yield* GetStringOption(options, 'mode', 'reject', ['shortest', 'longest', 'strict'], Value('shortest'));
+    /* ReturnIfAbrupt */if (_mode instanceof Completion) {
+      if (_mode instanceof AbruptCompletion) return _mode;
+      _mode = _mode.Value;
     }
-    const modeOption = _modeOption;
-    let mode;
-    if (modeOption === Value.undefined) mode = 'shortest';else if (!(modeOption instanceof JSStringValue)) {
-      return Throw.TypeError('Iterator.zip mode must be one of "shortest", "longest", or "strict"');
-    } else {
-      const modeString = modeOption.stringValue();
-      if (modeString !== 'shortest' && modeString !== 'longest' && modeString !== 'strict') {
-        return Throw.TypeError('Iterator.zip mode must be one of "shortest", "longest", or "strict"');
-      }
-      mode = modeString;
-    }
+    const mode = _mode;
     let paddingOption = Value.undefined;
     if (mode === 'longest') {
       /* ReturnIfAbrupt */let _temp = yield* Get(options, 'padding');
@@ -65642,28 +65687,18 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     if (!(iterables instanceof ObjectValue)) {
       return Throw.TypeError('$1 is not an object', iterables);
     }
-    /* ReturnIfAbrupt */let _options3 = GetOptionsObject$1(_options);
+    /* ReturnIfAbrupt */let _options3 = GetOptionsObject(_options);
     /* ReturnIfAbrupt */if (_options3 instanceof Completion) {
       if (_options3 instanceof AbruptCompletion) return _options3;
       _options3 = _options3.Value;
     }
     const options = _options3;
-    /* ReturnIfAbrupt */let _modeOption2 = yield* Get(options, 'mode');
-    /* ReturnIfAbrupt */if (_modeOption2 instanceof Completion) {
-      if (_modeOption2 instanceof AbruptCompletion) return _modeOption2;
-      _modeOption2 = _modeOption2.Value;
+    /* ReturnIfAbrupt */let _mode2 = yield* GetStringOption(options, 'mode', 'reject', ['shortest', 'longest', 'strict'], Value('shortest'));
+    /* ReturnIfAbrupt */if (_mode2 instanceof Completion) {
+      if (_mode2 instanceof AbruptCompletion) return _mode2;
+      _mode2 = _mode2.Value;
     }
-    const modeOption = _modeOption2;
-    let mode;
-    if (modeOption === Value.undefined) mode = 'shortest';else if (!(modeOption instanceof JSStringValue)) {
-      return Throw.TypeError('Iterator.zipKeyed mode must be one of "shortest", "longest", or "strict"');
-    } else {
-      const modeString = modeOption.stringValue();
-      if (modeString !== 'shortest' && modeString !== 'longest' && modeString !== 'strict') {
-        return Throw.TypeError('Iterator.zipKeyed mode must be one of "shortest", "longest", or "strict"');
-      }
-      mode = modeString;
-    }
+    const mode = _mode2;
     let paddingOption = Value.undefined;
     if (mode === 'longest') {
       /* ReturnIfAbrupt */let _temp2 = yield* Get(options, 'padding');
@@ -73498,20 +73533,12 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _S9 = _S9.Value;
     }
     const S = _S9;
-    let f;
-    if (form === Value.undefined) {
-      f = 'NFC';
-    } else {
-      /* ReturnIfAbrupt */let _temp16 = yield* ToString(form);
-      /* ReturnIfAbrupt */if (_temp16 instanceof Completion) {
-        if (_temp16 instanceof AbruptCompletion) return _temp16;
-        _temp16 = _temp16.Value;
-      }
-      f = _temp16;
+    /* ReturnIfAbrupt */let _f = yield* ValidateStringOption(form, 'coerce', ['NFC', 'NFD', 'NFKC', 'NFKD'], Value('NFC'));
+    /* ReturnIfAbrupt */if (_f instanceof Completion) {
+      if (_f instanceof AbruptCompletion) return _f;
+      _f = _f.Value;
     }
-    if (f !== 'NFC' && f !== 'NFD' && f !== 'NFKC' && f !== 'NFKD') {
-      return Throw.RangeError('Invalid normalization form');
-    }
+    const f = _f;
     const ns = Unicode.str_normalization(S, f);
     return Value(ns);
   }
@@ -73522,17 +73549,17 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp17 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */let _temp16 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp16 instanceof Completion) {
+      if (_temp16 instanceof AbruptCompletion) return _temp16;
+      _temp16 = _temp16.Value;
+    }
+    /* ReturnIfAbrupt */let _temp17 = yield* StringPad(O, maxLength, fillString, 'end');
     /* ReturnIfAbrupt */if (_temp17 instanceof Completion) {
       if (_temp17 instanceof AbruptCompletion) return _temp17;
       _temp17 = _temp17.Value;
     }
-    /* ReturnIfAbrupt */let _temp18 = yield* StringPad(O, maxLength, fillString, 'end');
-    /* ReturnIfAbrupt */if (_temp18 instanceof Completion) {
-      if (_temp18 instanceof AbruptCompletion) return _temp18;
-      _temp18 = _temp18.Value;
-    }
-    return Value(_temp18);
+    return Value(_temp17);
   }
   StringProto_padEnd.section = 'https://tc39.es/ecma262/#sec-string.prototype.padend';
 
@@ -73541,17 +73568,17 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp19 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */let _temp18 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp18 instanceof Completion) {
+      if (_temp18 instanceof AbruptCompletion) return _temp18;
+      _temp18 = _temp18.Value;
+    }
+    /* ReturnIfAbrupt */let _temp19 = yield* StringPad(O, maxLength, fillString, 'start');
     /* ReturnIfAbrupt */if (_temp19 instanceof Completion) {
       if (_temp19 instanceof AbruptCompletion) return _temp19;
       _temp19 = _temp19.Value;
     }
-    /* ReturnIfAbrupt */let _temp20 = yield* StringPad(O, maxLength, fillString, 'start');
-    /* ReturnIfAbrupt */if (_temp20 instanceof Completion) {
-      if (_temp20 instanceof AbruptCompletion) return _temp20;
-      _temp20 = _temp20.Value;
-    }
-    return Value(_temp20);
+    return Value(_temp19);
   }
   StringProto_padStart.section = 'https://tc39.es/ecma262/#sec-string.prototype.padstart';
 
@@ -73560,10 +73587,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp21 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp21 instanceof Completion) {
-      if (_temp21 instanceof AbruptCompletion) return _temp21;
-      _temp21 = _temp21.Value;
+    /* ReturnIfAbrupt */let _temp20 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp20 instanceof Completion) {
+      if (_temp20 instanceof AbruptCompletion) return _temp20;
+      _temp20 = _temp20.Value;
     }
     /* ReturnIfAbrupt */let _S0 = yield* ToString(O);
     /* ReturnIfAbrupt */if (_S0 instanceof Completion) {
@@ -73598,10 +73625,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
   function* StringProto_replace([searchValue = Value.undefined, _replaceValue = Value.undefined], {
     thisValue
   }) {
-    /* ReturnIfAbrupt */let _temp22 = RequireObjectCoercible(thisValue);
-    /* ReturnIfAbrupt */if (_temp22 instanceof Completion) {
-      if (_temp22 instanceof AbruptCompletion) return _temp22;
-      _temp22 = _temp22.Value;
+    /* ReturnIfAbrupt */let _temp21 = RequireObjectCoercible(thisValue);
+    /* ReturnIfAbrupt */if (_temp21 instanceof Completion) {
+      if (_temp21 instanceof AbruptCompletion) return _temp21;
+      _temp21 = _temp21.Value;
     }
     if (searchValue instanceof ObjectValue) {
       /* ReturnIfAbrupt */let _replacer = yield* GetMethod(searchValue, wellKnownSymbols.replace);
@@ -73629,12 +73656,12 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     const functionalReplace = IsCallable(_replaceValue);
     let replaceValue;
     if (!functionalReplace) {
-      /* ReturnIfAbrupt */let _temp23 = yield* ToString(_replaceValue);
-      /* ReturnIfAbrupt */if (_temp23 instanceof Completion) {
-        if (_temp23 instanceof AbruptCompletion) return _temp23;
-        _temp23 = _temp23.Value;
+      /* ReturnIfAbrupt */let _temp22 = yield* ToString(_replaceValue);
+      /* ReturnIfAbrupt */if (_temp22 instanceof Completion) {
+        if (_temp22 instanceof AbruptCompletion) return _temp22;
+        _temp22 = _temp22.Value;
       }
-      replaceValue = _temp23;
+      replaceValue = _temp22;
     }
     const searchLength = BigInt(searchString.length);
     const position = StringIndexOf(string, searchString, 0n);
@@ -73643,29 +73670,29 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     const following = string.substring(Number(position + searchLength));
     let replacement;
     if (functionalReplace) {
-      /* ReturnIfAbrupt */let _temp25 = yield* Call(_replaceValue, Value.undefined, [Value(searchString), F(Number(position)), Value(string)]);
-      /* ReturnIfAbrupt */if (_temp25 instanceof Completion) {
-        if (_temp25 instanceof AbruptCompletion) return _temp25;
-        _temp25 = _temp25.Value;
-      }
-      /* ReturnIfAbrupt */let _temp24 = yield* ToString(_temp25);
+      /* ReturnIfAbrupt */let _temp24 = yield* Call(_replaceValue, Value.undefined, [Value(searchString), F(Number(position)), Value(string)]);
       /* ReturnIfAbrupt */if (_temp24 instanceof Completion) {
         if (_temp24 instanceof AbruptCompletion) return _temp24;
         _temp24 = _temp24.Value;
       }
-      replacement = _temp24;
+      /* ReturnIfAbrupt */let _temp23 = yield* ToString(_temp24);
+      /* ReturnIfAbrupt */if (_temp23 instanceof Completion) {
+        if (_temp23 instanceof AbruptCompletion) return _temp23;
+        _temp23 = _temp23.Value;
+      }
+      replacement = _temp23;
     } else {
       /* Assert */ /* node:coverage ignore next */if (!(typeof replaceValue === 'string')) throw new Assert.Error("typeof replaceValue === 'string'");
       const captures = [];
-      /* X */let _temp26 = GetSubstitution(searchString, string, position, captures, undefined, replaceValue);
-      /* node:coverage ignore next */if (_temp26 && typeof _temp26 === 'object' && 'next' in _temp26) _temp26 = skipDebugger(_temp26);
-      /* node:coverage ignore next */if (_temp26 instanceof Completion) {
-        /* node:coverage ignore next */if (_temp26 instanceof AbruptCompletion) throw new Assert.Error("! GetSubstitution(searchString, string, position, captures, undefined, replaceValue) returned an abrupt completion", {
-          cause: _temp26
+      /* X */let _temp25 = GetSubstitution(searchString, string, position, captures, undefined, replaceValue);
+      /* node:coverage ignore next */if (_temp25 && typeof _temp25 === 'object' && 'next' in _temp25) _temp25 = skipDebugger(_temp25);
+      /* node:coverage ignore next */if (_temp25 instanceof Completion) {
+        /* node:coverage ignore next */if (_temp25 instanceof AbruptCompletion) throw new Assert.Error("! GetSubstitution(searchString, string, position, captures, undefined, replaceValue) returned an abrupt completion", {
+          cause: _temp25
         });
-        _temp26 = _temp26.Value;
+        _temp25 = _temp25.Value;
       }
-      replacement = _temp26;
+      replacement = _temp25;
     }
     return Value(preceding + replacement + following);
   }
@@ -73675,10 +73702,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
   function* StringProto_replaceAll([searchValue = Value.undefined, replaceValue = Value.undefined], {
     thisValue
   }) {
-    /* ReturnIfAbrupt */let _temp27 = RequireObjectCoercible(thisValue);
-    /* ReturnIfAbrupt */if (_temp27 instanceof Completion) {
-      if (_temp27 instanceof AbruptCompletion) return _temp27;
-      _temp27 = _temp27.Value;
+    /* ReturnIfAbrupt */let _temp26 = RequireObjectCoercible(thisValue);
+    /* ReturnIfAbrupt */if (_temp26 instanceof Completion) {
+      if (_temp26 instanceof AbruptCompletion) return _temp26;
+      _temp26 = _temp26.Value;
     }
     if (searchValue instanceof ObjectValue) {
       /* ReturnIfAbrupt */let _isRegExp4 = yield* IsRegExp(searchValue);
@@ -73694,17 +73721,17 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
           _flags2 = _flags2.Value;
         }
         const flags = _flags2;
-        /* ReturnIfAbrupt */let _temp28 = RequireObjectCoercible(flags);
+        /* ReturnIfAbrupt */let _temp27 = RequireObjectCoercible(flags);
+        /* ReturnIfAbrupt */if (_temp27 instanceof Completion) {
+          if (_temp27 instanceof AbruptCompletion) return _temp27;
+          _temp27 = _temp27.Value;
+        }
+        /* ReturnIfAbrupt */let _temp28 = yield* ToString(flags);
         /* ReturnIfAbrupt */if (_temp28 instanceof Completion) {
           if (_temp28 instanceof AbruptCompletion) return _temp28;
           _temp28 = _temp28.Value;
         }
-        /* ReturnIfAbrupt */let _temp29 = yield* ToString(flags);
-        /* ReturnIfAbrupt */if (_temp29 instanceof Completion) {
-          if (_temp29 instanceof AbruptCompletion) return _temp29;
-          _temp29 = _temp29.Value;
-        }
-        if (!_temp29.includes('g')) {
+        if (!_temp28.includes('g')) {
           return Throw.TypeError('The RegExp passed to String.prototype.$1 must have the global flag', 'replaceAll');
         }
       }
@@ -73732,12 +73759,12 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     const searchString = _searchString4;
     const functionalReplace = IsCallable(replaceValue);
     if (!functionalReplace) {
-      /* ReturnIfAbrupt */let _temp30 = yield* ToString(replaceValue);
-      /* ReturnIfAbrupt */if (_temp30 instanceof Completion) {
-        if (_temp30 instanceof AbruptCompletion) return _temp30;
-        _temp30 = _temp30.Value;
+      /* ReturnIfAbrupt */let _temp29 = yield* ToString(replaceValue);
+      /* ReturnIfAbrupt */if (_temp29 instanceof Completion) {
+        if (_temp29 instanceof AbruptCompletion) return _temp29;
+        _temp29 = _temp29.Value;
       }
-      replaceValue = Value(_temp30);
+      replaceValue = Value(_temp29);
     }
     const searchLength = BigInt(searchString.length);
     const advanceBy = max(1n, searchLength);
@@ -73753,29 +73780,29 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       const preserved = string.substring(Number(endOfLastMatch), Number(matchPosition));
       let replacement;
       if (functionalReplace) {
-        /* ReturnIfAbrupt */let _temp32 = yield* Call(replaceValue, Value.undefined, [Value(searchString), F(Number(matchPosition)), Value(string)]);
-        /* ReturnIfAbrupt */if (_temp32 instanceof Completion) {
-          if (_temp32 instanceof AbruptCompletion) return _temp32;
-          _temp32 = _temp32.Value;
-        }
-        /* ReturnIfAbrupt */let _temp31 = yield* ToString(_temp32);
+        /* ReturnIfAbrupt */let _temp31 = yield* Call(replaceValue, Value.undefined, [Value(searchString), F(Number(matchPosition)), Value(string)]);
         /* ReturnIfAbrupt */if (_temp31 instanceof Completion) {
           if (_temp31 instanceof AbruptCompletion) return _temp31;
           _temp31 = _temp31.Value;
         }
-        replacement = _temp31;
+        /* ReturnIfAbrupt */let _temp30 = yield* ToString(_temp31);
+        /* ReturnIfAbrupt */if (_temp30 instanceof Completion) {
+          if (_temp30 instanceof AbruptCompletion) return _temp30;
+          _temp30 = _temp30.Value;
+        }
+        replacement = _temp30;
       } else {
         /* Assert */ /* node:coverage ignore next */if (!(replaceValue instanceof JSStringValue)) throw new Assert.Error("replaceValue instanceof JSStringValue");
         const captures = [];
-        /* X */let _temp33 = GetSubstitution(searchString, string, matchPosition, captures, undefined, replaceValue.stringValue());
-        /* node:coverage ignore next */if (_temp33 && typeof _temp33 === 'object' && 'next' in _temp33) _temp33 = skipDebugger(_temp33);
-        /* node:coverage ignore next */if (_temp33 instanceof Completion) {
-          /* node:coverage ignore next */if (_temp33 instanceof AbruptCompletion) throw new Assert.Error("! GetSubstitution(searchString, string, matchPosition, captures, undefined, replaceValue.stringValue()) returned an abrupt completion", {
-            cause: _temp33
+        /* X */let _temp32 = GetSubstitution(searchString, string, matchPosition, captures, undefined, replaceValue.stringValue());
+        /* node:coverage ignore next */if (_temp32 && typeof _temp32 === 'object' && 'next' in _temp32) _temp32 = skipDebugger(_temp32);
+        /* node:coverage ignore next */if (_temp32 instanceof Completion) {
+          /* node:coverage ignore next */if (_temp32 instanceof AbruptCompletion) throw new Assert.Error("! GetSubstitution(searchString, string, matchPosition, captures, undefined, replaceValue.stringValue()) returned an abrupt completion", {
+            cause: _temp32
           });
-          _temp33 = _temp33.Value;
+          _temp32 = _temp32.Value;
         }
-        replacement = _temp33;
+        replacement = _temp32;
       }
       result += preserved + replacement;
       endOfLastMatch = matchPosition + searchLength;
@@ -73793,10 +73820,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp34 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp34 instanceof Completion) {
-      if (_temp34 instanceof AbruptCompletion) return _temp34;
-      _temp34 = _temp34.Value;
+    /* ReturnIfAbrupt */let _temp33 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp33 instanceof Completion) {
+      if (_temp33 instanceof AbruptCompletion) return _temp33;
+      _temp33 = _temp33.Value;
     }
     if (regexp instanceof ObjectValue) {
       /* ReturnIfAbrupt */let _searcher = yield* GetMethod(regexp, wellKnownSymbols.search);
@@ -73830,10 +73857,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp35 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp35 instanceof Completion) {
-      if (_temp35 instanceof AbruptCompletion) return _temp35;
-      _temp35 = _temp35.Value;
+    /* ReturnIfAbrupt */let _temp34 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp34 instanceof Completion) {
+      if (_temp34 instanceof AbruptCompletion) return _temp34;
+      _temp34 = _temp34.Value;
     }
     /* ReturnIfAbrupt */let _string8 = yield* ToString(O);
     /* ReturnIfAbrupt */if (_string8 instanceof Completion) {
@@ -73852,12 +73879,12 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     if (end === Value.undefined) {
       to = length;
     } else {
-      /* ReturnIfAbrupt */let _temp36 = yield* ToClampedIndex(end, length);
-      /* ReturnIfAbrupt */if (_temp36 instanceof Completion) {
-        if (_temp36 instanceof AbruptCompletion) return _temp36;
-        _temp36 = _temp36.Value;
+      /* ReturnIfAbrupt */let _temp35 = yield* ToClampedIndex(end, length);
+      /* ReturnIfAbrupt */if (_temp35 instanceof Completion) {
+        if (_temp35 instanceof AbruptCompletion) return _temp35;
+        _temp35 = _temp35.Value;
       }
-      to = _temp36;
+      to = _temp35;
     }
     if (from >= to) return Value('');
     return Value(string.slice(from, to));
@@ -73868,10 +73895,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
   function* StringProto_split([separator = Value.undefined, substringLimit = Value.undefined], {
     thisValue
   }) {
-    /* ReturnIfAbrupt */let _temp37 = RequireObjectCoercible(thisValue);
-    /* ReturnIfAbrupt */if (_temp37 instanceof Completion) {
-      if (_temp37 instanceof AbruptCompletion) return _temp37;
-      _temp37 = _temp37.Value;
+    /* ReturnIfAbrupt */let _temp36 = RequireObjectCoercible(thisValue);
+    /* ReturnIfAbrupt */if (_temp36 instanceof Completion) {
+      if (_temp36 instanceof AbruptCompletion) return _temp36;
+      _temp36 = _temp36.Value;
     }
     if (separator instanceof ObjectValue) {
       /* ReturnIfAbrupt */let _splitter = yield* GetMethod(separator, wellKnownSymbols.split);
@@ -73894,12 +73921,12 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     if (substringLimit === Value.undefined) {
       substringLimitInt = 2 ** 32 - 1;
     } else {
-      /* ReturnIfAbrupt */let _temp38 = yield* ToUint32(substringLimit);
-      /* ReturnIfAbrupt */if (_temp38 instanceof Completion) {
-        if (_temp38 instanceof AbruptCompletion) return _temp38;
-        _temp38 = _temp38.Value;
+      /* ReturnIfAbrupt */let _temp37 = yield* ToUint32(substringLimit);
+      /* ReturnIfAbrupt */if (_temp37 instanceof Completion) {
+        if (_temp37 instanceof AbruptCompletion) return _temp37;
+        _temp37 = _temp37.Value;
       }
-      substringLimitInt = R(_temp38);
+      substringLimitInt = R(_temp37);
     }
     /* ReturnIfAbrupt */let _separatorString = yield* ToString(separator);
     /* ReturnIfAbrupt */if (_separatorString instanceof Completion) {
@@ -73944,10 +73971,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp39 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp39 instanceof Completion) {
-      if (_temp39 instanceof AbruptCompletion) return _temp39;
-      _temp39 = _temp39.Value;
+    /* ReturnIfAbrupt */let _temp38 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp38 instanceof Completion) {
+      if (_temp38 instanceof AbruptCompletion) return _temp38;
+      _temp38 = _temp38.Value;
     }
     /* ReturnIfAbrupt */let _string0 = yield* ToString(O);
     /* ReturnIfAbrupt */if (_string0 instanceof Completion) {
@@ -73996,10 +74023,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp40 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp40 instanceof Completion) {
-      if (_temp40 instanceof AbruptCompletion) return _temp40;
-      _temp40 = _temp40.Value;
+    /* ReturnIfAbrupt */let _temp39 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp39 instanceof Completion) {
+      if (_temp39 instanceof AbruptCompletion) return _temp39;
+      _temp39 = _temp39.Value;
     }
     /* ReturnIfAbrupt */let _string1 = yield* ToString(O);
     /* ReturnIfAbrupt */if (_string1 instanceof Completion) {
@@ -74019,12 +74046,12 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     if (end === Value.undefined) {
       finalEnd = length;
     } else {
-      /* ReturnIfAbrupt */let _temp41 = yield* ToIntegerOrInfinity(end);
-      /* ReturnIfAbrupt */if (_temp41 instanceof Completion) {
-        if (_temp41 instanceof AbruptCompletion) return _temp41;
-        _temp41 = _temp41.Value;
+      /* ReturnIfAbrupt */let _temp40 = yield* ToIntegerOrInfinity(end);
+      /* ReturnIfAbrupt */if (_temp40 instanceof Completion) {
+        if (_temp40 instanceof AbruptCompletion) return _temp40;
+        _temp40 = _temp40.Value;
       }
-      finalEnd = clamp(0, _temp41, length);
+      finalEnd = clamp(0, _temp40, length);
     }
     const from = Math.min(finalStart, finalEnd);
     const to = Math.max(finalStart, finalEnd);
@@ -74037,10 +74064,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp42 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp42 instanceof Completion) {
-      if (_temp42 instanceof AbruptCompletion) return _temp42;
-      _temp42 = _temp42.Value;
+    /* ReturnIfAbrupt */let _temp41 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp41 instanceof Completion) {
+      if (_temp41 instanceof AbruptCompletion) return _temp41;
+      _temp41 = _temp41.Value;
     }
     /* ReturnIfAbrupt */let _S1 = yield* ToString(O);
     /* ReturnIfAbrupt */if (_S1 instanceof Completion) {
@@ -74058,10 +74085,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp43 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp43 instanceof Completion) {
-      if (_temp43 instanceof AbruptCompletion) return _temp43;
-      _temp43 = _temp43.Value;
+    /* ReturnIfAbrupt */let _temp42 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp42 instanceof Completion) {
+      if (_temp42 instanceof AbruptCompletion) return _temp42;
+      _temp42 = _temp42.Value;
     }
     /* ReturnIfAbrupt */let _S10 = yield* ToString(O);
     /* ReturnIfAbrupt */if (_S10 instanceof Completion) {
@@ -74079,10 +74106,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp44 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp44 instanceof Completion) {
-      if (_temp44 instanceof AbruptCompletion) return _temp44;
-      _temp44 = _temp44.Value;
+    /* ReturnIfAbrupt */let _temp43 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp43 instanceof Completion) {
+      if (_temp43 instanceof AbruptCompletion) return _temp43;
+      _temp43 = _temp43.Value;
     }
     /* ReturnIfAbrupt */let _S11 = yield* ToString(O);
     /* ReturnIfAbrupt */if (_S11 instanceof Completion) {
@@ -74108,10 +74135,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp45 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp45 instanceof Completion) {
-      if (_temp45 instanceof AbruptCompletion) return _temp45;
-      _temp45 = _temp45.Value;
+    /* ReturnIfAbrupt */let _temp44 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp44 instanceof Completion) {
+      if (_temp44 instanceof AbruptCompletion) return _temp44;
+      _temp44 = _temp44.Value;
     }
     /* ReturnIfAbrupt */let _S12 = yield* ToString(O);
     /* ReturnIfAbrupt */if (_S12 instanceof Completion) {
@@ -74129,10 +74156,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp46 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp46 instanceof Completion) {
-      if (_temp46 instanceof AbruptCompletion) return _temp46;
-      _temp46 = _temp46.Value;
+    /* ReturnIfAbrupt */let _temp45 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp45 instanceof Completion) {
+      if (_temp45 instanceof AbruptCompletion) return _temp45;
+      _temp45 = _temp45.Value;
     }
     /* ReturnIfAbrupt */let _S13 = yield* ToString(O);
     /* ReturnIfAbrupt */if (_S13 instanceof Completion) {
@@ -74173,12 +74200,12 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const S = thisValue;
-    /* ReturnIfAbrupt */let _temp47 = yield* TrimString(S, 'start+end');
-    /* ReturnIfAbrupt */if (_temp47 instanceof Completion) {
-      if (_temp47 instanceof AbruptCompletion) return _temp47;
-      _temp47 = _temp47.Value;
+    /* ReturnIfAbrupt */let _temp46 = yield* TrimString(S, 'start+end');
+    /* ReturnIfAbrupt */if (_temp46 instanceof Completion) {
+      if (_temp46 instanceof AbruptCompletion) return _temp46;
+      _temp46 = _temp46.Value;
     }
-    return Value(_temp47);
+    return Value(_temp46);
   }
   StringProto_trim.section = 'https://tc39.es/ecma262/#sec-string.prototype.trim';
 
@@ -74187,12 +74214,12 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const S = thisValue;
-    /* ReturnIfAbrupt */let _temp48 = yield* TrimString(S, 'end');
-    /* ReturnIfAbrupt */if (_temp48 instanceof Completion) {
-      if (_temp48 instanceof AbruptCompletion) return _temp48;
-      _temp48 = _temp48.Value;
+    /* ReturnIfAbrupt */let _temp47 = yield* TrimString(S, 'end');
+    /* ReturnIfAbrupt */if (_temp47 instanceof Completion) {
+      if (_temp47 instanceof AbruptCompletion) return _temp47;
+      _temp47 = _temp47.Value;
     }
-    return Value(_temp48);
+    return Value(_temp47);
   }
   StringProto_trimEnd.section = 'https://tc39.es/ecma262/#sec-string.prototype.trimend';
 
@@ -74201,12 +74228,12 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const S = thisValue;
-    /* ReturnIfAbrupt */let _temp49 = yield* TrimString(S, 'start');
-    /* ReturnIfAbrupt */if (_temp49 instanceof Completion) {
-      if (_temp49 instanceof AbruptCompletion) return _temp49;
-      _temp49 = _temp49.Value;
+    /* ReturnIfAbrupt */let _temp48 = yield* TrimString(S, 'start');
+    /* ReturnIfAbrupt */if (_temp48 instanceof Completion) {
+      if (_temp48 instanceof AbruptCompletion) return _temp48;
+      _temp48 = _temp48.Value;
     }
-    return Value(_temp49);
+    return Value(_temp48);
   }
   StringProto_trimStart.section = 'https://tc39.es/ecma262/#sec-string.prototype.trimstart';
 
@@ -74223,10 +74250,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp50 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp50 instanceof Completion) {
-      if (_temp50 instanceof AbruptCompletion) return _temp50;
-      _temp50 = _temp50.Value;
+    /* ReturnIfAbrupt */let _temp49 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp49 instanceof Completion) {
+      if (_temp49 instanceof AbruptCompletion) return _temp49;
+      _temp49 = _temp49.Value;
     }
     /* ReturnIfAbrupt */let _s = yield* ToString(O);
     /* ReturnIfAbrupt */if (_s instanceof Completion) {
@@ -74290,10 +74317,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp51 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp51 instanceof Completion) {
-      if (_temp51 instanceof AbruptCompletion) return _temp51;
-      _temp51 = _temp51.Value;
+    /* ReturnIfAbrupt */let _temp50 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp50 instanceof Completion) {
+      if (_temp50 instanceof AbruptCompletion) return _temp50;
+      _temp50 = _temp50.Value;
     }
     /* ReturnIfAbrupt */let _string10 = yield* ToString(O);
     /* ReturnIfAbrupt */if (_string10 instanceof Completion) {
@@ -74570,24 +74597,18 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _opts = _opts.Value;
     }
     const opts = _opts;
-    /* ReturnIfAbrupt */let _alphabet = yield* Get(opts, 'alphabet');
+    /* ReturnIfAbrupt */let _alphabet = yield* GetStringOption(opts, 'alphabet', 'reject', ['base64', 'base64url'], Value('base64'));
     /* ReturnIfAbrupt */if (_alphabet instanceof Completion) {
       if (_alphabet instanceof AbruptCompletion) return _alphabet;
       _alphabet = _alphabet.Value;
     }
-    let alphabet = _alphabet;
-    if (alphabet instanceof UndefinedValue) {
-      alphabet = Value('base64');
-    }
-    if (!(alphabet instanceof JSStringValue) || alphabet.stringValue() !== 'base64' && alphabet.stringValue() !== 'base64url') {
-      return Throw.TypeError('Invalid alphabet');
-    }
-    /* ReturnIfAbrupt */let _omitPadding = yield* Get(opts, 'omitPadding');
+    const alphabet = _alphabet;
+    /* ReturnIfAbrupt */let _omitPadding = yield* GetBooleanOption(opts, 'omitPadding', 'coerce', false);
     /* ReturnIfAbrupt */if (_omitPadding instanceof Completion) {
       if (_omitPadding instanceof AbruptCompletion) return _omitPadding;
       _omitPadding = _omitPadding.Value;
     }
-    const omitPadding = ToBoolean(_omitPadding);
+    const omitPadding = _omitPadding;
     /* ReturnIfAbrupt */let _toEncode = GetUint8ArrayBytes(O);
     /* ReturnIfAbrupt */if (_toEncode instanceof Completion) {
       if (_toEncode instanceof AbruptCompletion) return _toEncode;
@@ -74595,14 +74616,14 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     }
     const toEncode = _toEncode;
     let outAscii;
-    if (alphabet.stringValue() === 'base64') {
+    if (alphabet === 'base64') {
       // Let outAscii be the sequence of code points which results from encoding toEncode according to the base64 encoding specified in section 4 of RFC 4648. Padding is included if and only if omitPadding is false.
       outAscii = btoa_polyfill(String.fromCharCode(...toEncode));
       if (omitPadding) {
         outAscii = outAscii.replace(/=/g, '');
       }
     } else {
-      /* Assert */ /* node:coverage ignore next */if (!(alphabet.stringValue() === 'base64url')) throw new Assert.Error("alphabet.stringValue() === 'base64url'");
+      /* Assert */ /* node:coverage ignore next */if (!(alphabet === 'base64url')) throw new Assert.Error("alphabet === 'base64url'");
       // Let outAscii be the sequence of code points which results from encoding toEncode according to the base64url encoding specified in section 5 of RFC 4648. Padding is included if and only if omitPadding is false.
       outAscii = btoa_polyfill(String.fromCharCode(...toEncode)).replace(/\+/g, '-').replace(/\//g, '_');
       if (omitPadding) {
@@ -74658,39 +74679,19 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _opts2 = _opts2.Value;
     }
     const opts = _opts2;
-    /* ReturnIfAbrupt */let _alphabet2 = yield* Get(opts, 'alphabet');
+    /* ReturnIfAbrupt */let _alphabet2 = yield* GetStringOption(opts, 'alphabet', 'reject', ['base64', 'base64url'], Value('base64'));
     /* ReturnIfAbrupt */if (_alphabet2 instanceof Completion) {
       if (_alphabet2 instanceof AbruptCompletion) return _alphabet2;
       _alphabet2 = _alphabet2.Value;
     }
-    let alphabet = _alphabet2;
-    if (alphabet instanceof UndefinedValue) {
-      alphabet = Value('base64');
-    }
-    if (!(alphabet instanceof JSStringValue)) {
-      return Throw.TypeError('Invalid alphabet');
-    }
-    const alphabetStr = alphabet.stringValue();
-    if (alphabetStr !== 'base64' && alphabetStr !== 'base64url') {
-      return Throw.TypeError('Invalid alphabet');
-    }
-    /* ReturnIfAbrupt */let _lastChunkHandling = yield* Get(opts, 'lastChunkHandling');
+    const alphabet = _alphabet2;
+    /* ReturnIfAbrupt */let _lastChunkHandling = yield* GetStringOption(opts, 'lastChunkHandling', 'reject', ['loose', 'strict', 'stop-before-partial'], Value('loose'));
     /* ReturnIfAbrupt */if (_lastChunkHandling instanceof Completion) {
       if (_lastChunkHandling instanceof AbruptCompletion) return _lastChunkHandling;
       _lastChunkHandling = _lastChunkHandling.Value;
     }
-    let lastChunkHandling = _lastChunkHandling;
-    if (lastChunkHandling instanceof UndefinedValue) {
-      lastChunkHandling = Value('loose');
-    }
-    if (!(lastChunkHandling instanceof JSStringValue)) {
-      return Throw.TypeError('Invalid lastChunkHandling');
-    }
-    const lastChunkHandlingStr = lastChunkHandling.stringValue();
-    if (lastChunkHandlingStr !== 'loose' && lastChunkHandlingStr !== 'strict' && lastChunkHandlingStr !== 'stop-before-partial') {
-      return Throw.TypeError('Invalid lastChunkHandling');
-    }
-    const result = FromBase64(string.stringValue(), alphabetStr, lastChunkHandlingStr);
+    const lastChunkHandling = _lastChunkHandling;
+    const result = FromBase64(string.stringValue(), alphabet, lastChunkHandling);
     if (result.Error) {
       /* Throw */return {
         __proto__: ThrowCompletion.prototype,
@@ -74735,38 +74736,18 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
       _opts3 = _opts3.Value;
     }
     const opts = _opts3;
-    /* ReturnIfAbrupt */let _alphabet3 = yield* Get(opts, 'alphabet');
+    /* ReturnIfAbrupt */let _alphabet3 = yield* GetStringOption(opts, 'alphabet', 'reject', ['base64', 'base64url'], Value('base64'));
     /* ReturnIfAbrupt */if (_alphabet3 instanceof Completion) {
       if (_alphabet3 instanceof AbruptCompletion) return _alphabet3;
       _alphabet3 = _alphabet3.Value;
     }
-    let alphabet = _alphabet3;
-    if (alphabet instanceof UndefinedValue) {
-      alphabet = Value('base64');
-    }
-    if (!(alphabet instanceof JSStringValue)) {
-      return Throw.TypeError('Invalid alphabet');
-    }
-    const alphabetStr = alphabet.stringValue();
-    if (alphabetStr !== 'base64' && alphabetStr !== 'base64url') {
-      return Throw.TypeError('Invalid alphabet');
-    }
-    /* ReturnIfAbrupt */let _lastChunkHandling2 = yield* Get(opts, 'lastChunkHandling');
+    const alphabet = _alphabet3;
+    /* ReturnIfAbrupt */let _lastChunkHandling2 = yield* GetStringOption(opts, 'lastChunkHandling', 'reject', ['loose', 'strict', 'stop-before-partial'], Value('loose'));
     /* ReturnIfAbrupt */if (_lastChunkHandling2 instanceof Completion) {
       if (_lastChunkHandling2 instanceof AbruptCompletion) return _lastChunkHandling2;
       _lastChunkHandling2 = _lastChunkHandling2.Value;
     }
-    let lastChunkHandling = _lastChunkHandling2;
-    if (lastChunkHandling instanceof UndefinedValue) {
-      lastChunkHandling = Value('loose');
-    }
-    if (!(lastChunkHandling instanceof JSStringValue)) {
-      return Throw.TypeError('Invalid lastChunkHandling');
-    }
-    const lastChunkHandlingStr = lastChunkHandling.stringValue();
-    if (lastChunkHandlingStr !== 'loose' && lastChunkHandlingStr !== 'strict' && lastChunkHandlingStr !== 'stop-before-partial') {
-      return Throw.TypeError('Invalid lastChunkHandling');
-    }
+    const lastChunkHandling = _lastChunkHandling2;
     /* ReturnIfAbrupt */let _taRecord = ValidateTypedArrayBounds(into);
     /* ReturnIfAbrupt */if (_taRecord instanceof Completion) {
       if (_taRecord instanceof AbruptCompletion) return _taRecord;
@@ -74774,7 +74755,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     }
     const taRecord = _taRecord;
     const byteLength = TypedArrayLength(taRecord);
-    const result = FromBase64(string.stringValue(), alphabetStr, lastChunkHandlingStr, byteLength);
+    const result = FromBase64(string.stringValue(), alphabet, lastChunkHandling, byteLength);
     const bytes = result.Bytes;
     const written = bytes.length;
     /* Assert */ /* node:coverage ignore next */if (!(written <= byteLength)) throw new Assert.Error("written <= byteLength");
@@ -75207,18 +75188,6 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     };
   }
   FromHex.section = 'https://tc39.es/ecma262/#sec-fromhex';
-
-  /** https://tc39.es/ecma262/#sec-getoptionsobject */
-  function GetOptionsObject(options) {
-    if (options instanceof UndefinedValue) {
-      return OrdinaryObjectCreate(Value.null);
-    }
-    if (options instanceof ObjectValue) {
-      return options;
-    }
-    return Throw.TypeError('$1 is not an object', options);
-  }
-  GetOptionsObject.section = 'https://tc39.es/ecma262/#sec-getoptionsobject';
   function bootstrapUint8Array(realmRec) {
     const proto = realmRec.Intrinsics['%Uint8Array.prototype%'];
     const constructor = realmRec.Intrinsics['%Uint8Array%'];
@@ -79645,6 +79614,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
   exports.GetActiveScriptOrModule = GetActiveScriptOrModule;
   exports.GetArrayBufferMaxByteLengthOption = GetArrayBufferMaxByteLengthOption;
   exports.GetAvailableNamedTimeZoneIdentifier = GetAvailableNamedTimeZoneIdentifier;
+  exports.GetBooleanOption = GetBooleanOption;
   exports.GetDifferenceSettings = GetDifferenceSettings;
   exports.GetDirectionOption = GetDirectionOption;
   exports.GetDisposeMethod = GetDisposeMethod;
@@ -79670,7 +79640,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
   exports.GetNewOptionalIndirectExportsModuleRequests = GetNewOptionalIndirectExportsModuleRequests;
   exports.GetNewTarget = GetNewTarget;
   exports.GetOffsetNanosecondsFor = GetOffsetNanosecondsFor;
-  exports.GetOptionsObject = GetOptionsObject$1;
+  exports.GetOptionsObject = GetOptionsObject;
   exports.GetPossibleEpochNanoseconds = GetPossibleEpochNanoseconds;
   exports.GetPrototypeFromConstructor = GetPrototypeFromConstructor;
   exports.GetRoundingIncrementOption = GetRoundingIncrementOption;
@@ -79678,6 +79648,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
   exports.GetShadowRealmContext = GetShadowRealmContext;
   exports.GetStartOfDay = GetStartOfDay;
   exports.GetStringIndex = GetStringIndex;
+  exports.GetStringOption = GetStringOption;
   exports.GetSubstitution = GetSubstitution;
   exports.GetTemporalCalendarIdentifierWithISODefault = GetTemporalCalendarIdentifierWithISODefault;
   exports.GetTemporalDisambiguationOption = GetTemporalDisambiguationOption;
@@ -80134,6 +80105,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
   exports.ValidateAndApplyPropertyDescriptor = ValidateAndApplyPropertyDescriptor;
   exports.ValidateISODaysRange = ValidateISODaysRange;
   exports.ValidateShadowRealmObject = ValidateShadowRealmObject;
+  exports.ValidateStringOption = ValidateStringOption;
   exports.ValidateTemporalRoundingIncrement = ValidateTemporalRoundingIncrement;
   exports.ValidateTemporalUnitValue = ValidateTemporalUnitValue;
   exports.Value = Value;
