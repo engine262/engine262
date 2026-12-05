@@ -386,6 +386,7 @@ exports[`native function names 1`] = `
   ".String.prototype.slice()": "String#slice",
   ".String.prototype.split()": "String#split",
   ".String.prototype.startsWith()": "String#startsWith",
+  ".String.prototype.substr()": "String#substr",
   ".String.prototype.substring()": "String#substring",
   ".String.prototype.toLocaleLowerCase()": "String#toLocaleLowerCase",
   ".String.prototype.toLocaleUpperCase()": "String#toLocaleUpperCase",

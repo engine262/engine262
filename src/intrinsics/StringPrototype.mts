@@ -531,6 +531,23 @@ function* StringProto_startsWith([searchString = Value.undefined, position = Val
   return Value.true;
 }
 
+/** https://tc39.es/ecma262/#sec-string.prototype.substr */
+function* StringProto_substr([start = Value.undefined, length = Value.undefined]: Arguments, { thisValue }: FunctionCallContext): ValueEvaluator {
+  const obj = thisValue;
+  Q(RequireObjectCoercible(obj));
+  const string = Q(yield* ToString(obj));
+  const size = string.length;
+  const intStart = Q(yield* ToClampedIndex(start, size));
+  let intLength: number;
+  if (length === Value.undefined) {
+    intLength = size;
+  } else {
+    intLength = clamp(0, Q(yield* ToIntegerOrInfinity(length)), size);
+  }
+  const intEnd = Math.min(intStart + intLength, size);
+  return Value(string.slice(intStart, intEnd));
+}
+
 /** https://tc39.es/ecma262/#sec-string.prototype.substring */
 function* StringProto_substring([start = Value.undefined, end = Value.undefined]: Arguments, { thisValue }: FunctionCallContext): ValueEvaluator {
   const O = thisValue;
@@ -717,6 +734,7 @@ export function bootstrapStringPrototype(realmRec: Realm) {
     ['slice', StringProto_slice, 2],
     ['split', StringProto_split, 2],
     ['startsWith', StringProto_startsWith, 1],
+    ['substr', StringProto_substr, 2],
     ['substring', StringProto_substring, 2],
     ['toLocaleLowerCase', StringProto_toLocaleLowerCase, 0],
     ['toLocaleUpperCase', StringProto_toLocaleUpperCase, 0],

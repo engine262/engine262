@@ -47,9 +47,6 @@ staging/sm/Date/setTime-argument-shortcircuiting.js
 ## String#blink
 staging/sm/Function/function-toString-builtin-name.js
 staging/sm/Function/function-toString-builtin.js
-## String#substr
-staging/sm/misc/explicit-undefined-optional-argument.js
-staging/sm/syntax/linefeed-at-eof-in-unterminated-string-or-template.js
 ## eval
 staging/sm/lexical-environment/var-in-catch-body-annex-b-eval.js
 ## RegExp#compile
