@@ -1,5 +1,5 @@
 /*!
- * engine262 0.0.1 d532715a663ddb65e98e77177fcd49530bbee8c1
+ * engine262 0.0.1 4fcab0c49a508d262f754b9c5a2785fc9a6d60a0
  *
  * Copyright (c) 2018 engine262 Contributors
  * 
@@ -74018,22 +74018,61 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
   }
   StringProto_startsWith.section = 'https://tc39.es/ecma262/#sec-string.prototype.startswith';
 
-  /** https://tc39.es/ecma262/#sec-string.prototype.substring */
-  function* StringProto_substring([start = Value.undefined, end = Value.undefined], {
+  /** https://tc39.es/ecma262/#sec-string.prototype.substr */
+  function* StringProto_substr([start = Value.undefined, length = Value.undefined], {
     thisValue
   }) {
-    const O = thisValue;
-    /* ReturnIfAbrupt */let _temp39 = RequireObjectCoercible(O);
+    const obj = thisValue;
+    /* ReturnIfAbrupt */let _temp39 = RequireObjectCoercible(obj);
     /* ReturnIfAbrupt */if (_temp39 instanceof Completion) {
       if (_temp39 instanceof AbruptCompletion) return _temp39;
       _temp39 = _temp39.Value;
     }
-    /* ReturnIfAbrupt */let _string1 = yield* ToString(O);
+    /* ReturnIfAbrupt */let _string1 = yield* ToString(obj);
     /* ReturnIfAbrupt */if (_string1 instanceof Completion) {
       if (_string1 instanceof AbruptCompletion) return _string1;
       _string1 = _string1.Value;
     }
     const string = _string1;
+    const size = string.length;
+    /* ReturnIfAbrupt */let _intStart = yield* ToClampedIndex(start, size);
+    /* ReturnIfAbrupt */if (_intStart instanceof Completion) {
+      if (_intStart instanceof AbruptCompletion) return _intStart;
+      _intStart = _intStart.Value;
+    }
+    const intStart = _intStart;
+    let intLength;
+    if (length === Value.undefined) {
+      intLength = size;
+    } else {
+      /* ReturnIfAbrupt */let _temp40 = yield* ToIntegerOrInfinity(length);
+      /* ReturnIfAbrupt */if (_temp40 instanceof Completion) {
+        if (_temp40 instanceof AbruptCompletion) return _temp40;
+        _temp40 = _temp40.Value;
+      }
+      intLength = clamp(0, _temp40, size);
+    }
+    const intEnd = Math.min(intStart + intLength, size);
+    return Value(string.slice(intStart, intEnd));
+  }
+  StringProto_substr.section = 'https://tc39.es/ecma262/#sec-string.prototype.substr';
+
+  /** https://tc39.es/ecma262/#sec-string.prototype.substring */
+  function* StringProto_substring([start = Value.undefined, end = Value.undefined], {
+    thisValue
+  }) {
+    const O = thisValue;
+    /* ReturnIfAbrupt */let _temp41 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp41 instanceof Completion) {
+      if (_temp41 instanceof AbruptCompletion) return _temp41;
+      _temp41 = _temp41.Value;
+    }
+    /* ReturnIfAbrupt */let _string10 = yield* ToString(O);
+    /* ReturnIfAbrupt */if (_string10 instanceof Completion) {
+      if (_string10 instanceof AbruptCompletion) return _string10;
+      _string10 = _string10.Value;
+    }
+    const string = _string10;
     const length = string.length;
     /* ReturnIfAbrupt */let _finalStart = yield* ToIntegerOrInfinity(start);
     /* ReturnIfAbrupt */if (_finalStart instanceof Completion) {
@@ -74046,12 +74085,12 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     if (end === Value.undefined) {
       finalEnd = length;
     } else {
-      /* ReturnIfAbrupt */let _temp40 = yield* ToIntegerOrInfinity(end);
-      /* ReturnIfAbrupt */if (_temp40 instanceof Completion) {
-        if (_temp40 instanceof AbruptCompletion) return _temp40;
-        _temp40 = _temp40.Value;
+      /* ReturnIfAbrupt */let _temp42 = yield* ToIntegerOrInfinity(end);
+      /* ReturnIfAbrupt */if (_temp42 instanceof Completion) {
+        if (_temp42 instanceof AbruptCompletion) return _temp42;
+        _temp42 = _temp42.Value;
       }
-      finalEnd = clamp(0, _temp40, length);
+      finalEnd = clamp(0, _temp42, length);
     }
     const from = Math.min(finalStart, finalEnd);
     const to = Math.max(finalStart, finalEnd);
@@ -74064,10 +74103,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp41 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp41 instanceof Completion) {
-      if (_temp41 instanceof AbruptCompletion) return _temp41;
-      _temp41 = _temp41.Value;
+    /* ReturnIfAbrupt */let _temp43 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp43 instanceof Completion) {
+      if (_temp43 instanceof AbruptCompletion) return _temp43;
+      _temp43 = _temp43.Value;
     }
     /* ReturnIfAbrupt */let _S1 = yield* ToString(O);
     /* ReturnIfAbrupt */if (_S1 instanceof Completion) {
@@ -74085,10 +74124,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp42 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp42 instanceof Completion) {
-      if (_temp42 instanceof AbruptCompletion) return _temp42;
-      _temp42 = _temp42.Value;
+    /* ReturnIfAbrupt */let _temp44 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp44 instanceof Completion) {
+      if (_temp44 instanceof AbruptCompletion) return _temp44;
+      _temp44 = _temp44.Value;
     }
     /* ReturnIfAbrupt */let _S10 = yield* ToString(O);
     /* ReturnIfAbrupt */if (_S10 instanceof Completion) {
@@ -74106,10 +74145,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp43 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp43 instanceof Completion) {
-      if (_temp43 instanceof AbruptCompletion) return _temp43;
-      _temp43 = _temp43.Value;
+    /* ReturnIfAbrupt */let _temp45 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp45 instanceof Completion) {
+      if (_temp45 instanceof AbruptCompletion) return _temp45;
+      _temp45 = _temp45.Value;
     }
     /* ReturnIfAbrupt */let _S11 = yield* ToString(O);
     /* ReturnIfAbrupt */if (_S11 instanceof Completion) {
@@ -74135,10 +74174,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp44 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp44 instanceof Completion) {
-      if (_temp44 instanceof AbruptCompletion) return _temp44;
-      _temp44 = _temp44.Value;
+    /* ReturnIfAbrupt */let _temp46 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp46 instanceof Completion) {
+      if (_temp46 instanceof AbruptCompletion) return _temp46;
+      _temp46 = _temp46.Value;
     }
     /* ReturnIfAbrupt */let _S12 = yield* ToString(O);
     /* ReturnIfAbrupt */if (_S12 instanceof Completion) {
@@ -74156,10 +74195,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp45 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp45 instanceof Completion) {
-      if (_temp45 instanceof AbruptCompletion) return _temp45;
-      _temp45 = _temp45.Value;
+    /* ReturnIfAbrupt */let _temp47 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp47 instanceof Completion) {
+      if (_temp47 instanceof AbruptCompletion) return _temp47;
+      _temp47 = _temp47.Value;
     }
     /* ReturnIfAbrupt */let _S13 = yield* ToString(O);
     /* ReturnIfAbrupt */if (_S13 instanceof Completion) {
@@ -74200,12 +74239,12 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const S = thisValue;
-    /* ReturnIfAbrupt */let _temp46 = yield* TrimString(S, 'start+end');
-    /* ReturnIfAbrupt */if (_temp46 instanceof Completion) {
-      if (_temp46 instanceof AbruptCompletion) return _temp46;
-      _temp46 = _temp46.Value;
+    /* ReturnIfAbrupt */let _temp48 = yield* TrimString(S, 'start+end');
+    /* ReturnIfAbrupt */if (_temp48 instanceof Completion) {
+      if (_temp48 instanceof AbruptCompletion) return _temp48;
+      _temp48 = _temp48.Value;
     }
-    return Value(_temp46);
+    return Value(_temp48);
   }
   StringProto_trim.section = 'https://tc39.es/ecma262/#sec-string.prototype.trim';
 
@@ -74214,12 +74253,12 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const S = thisValue;
-    /* ReturnIfAbrupt */let _temp47 = yield* TrimString(S, 'end');
-    /* ReturnIfAbrupt */if (_temp47 instanceof Completion) {
-      if (_temp47 instanceof AbruptCompletion) return _temp47;
-      _temp47 = _temp47.Value;
+    /* ReturnIfAbrupt */let _temp49 = yield* TrimString(S, 'end');
+    /* ReturnIfAbrupt */if (_temp49 instanceof Completion) {
+      if (_temp49 instanceof AbruptCompletion) return _temp49;
+      _temp49 = _temp49.Value;
     }
-    return Value(_temp47);
+    return Value(_temp49);
   }
   StringProto_trimEnd.section = 'https://tc39.es/ecma262/#sec-string.prototype.trimend';
 
@@ -74228,12 +74267,12 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const S = thisValue;
-    /* ReturnIfAbrupt */let _temp48 = yield* TrimString(S, 'start');
-    /* ReturnIfAbrupt */if (_temp48 instanceof Completion) {
-      if (_temp48 instanceof AbruptCompletion) return _temp48;
-      _temp48 = _temp48.Value;
+    /* ReturnIfAbrupt */let _temp50 = yield* TrimString(S, 'start');
+    /* ReturnIfAbrupt */if (_temp50 instanceof Completion) {
+      if (_temp50 instanceof AbruptCompletion) return _temp50;
+      _temp50 = _temp50.Value;
     }
-    return Value(_temp48);
+    return Value(_temp50);
   }
   StringProto_trimStart.section = 'https://tc39.es/ecma262/#sec-string.prototype.trimstart';
 
@@ -74250,10 +74289,10 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp49 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp49 instanceof Completion) {
-      if (_temp49 instanceof AbruptCompletion) return _temp49;
-      _temp49 = _temp49.Value;
+    /* ReturnIfAbrupt */let _temp51 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp51 instanceof Completion) {
+      if (_temp51 instanceof AbruptCompletion) return _temp51;
+      _temp51 = _temp51.Value;
     }
     /* ReturnIfAbrupt */let _s = yield* ToString(O);
     /* ReturnIfAbrupt */if (_s instanceof Completion) {
@@ -74317,17 +74356,17 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
     thisValue
   }) {
     const O = thisValue;
-    /* ReturnIfAbrupt */let _temp50 = RequireObjectCoercible(O);
-    /* ReturnIfAbrupt */if (_temp50 instanceof Completion) {
-      if (_temp50 instanceof AbruptCompletion) return _temp50;
-      _temp50 = _temp50.Value;
+    /* ReturnIfAbrupt */let _temp52 = RequireObjectCoercible(O);
+    /* ReturnIfAbrupt */if (_temp52 instanceof Completion) {
+      if (_temp52 instanceof AbruptCompletion) return _temp52;
+      _temp52 = _temp52.Value;
     }
-    /* ReturnIfAbrupt */let _string10 = yield* ToString(O);
-    /* ReturnIfAbrupt */if (_string10 instanceof Completion) {
-      if (_string10 instanceof AbruptCompletion) return _string10;
-      _string10 = _string10.Value;
+    /* ReturnIfAbrupt */let _string11 = yield* ToString(O);
+    /* ReturnIfAbrupt */if (_string11 instanceof Completion) {
+      if (_string11 instanceof AbruptCompletion) return _string11;
+      _string11 = _string11.Value;
     }
-    const string = _string10;
+    const string = _string11;
     const length = string.length;
     /* ReturnIfAbrupt */let _k = yield* ToAbsoluteIndex(index, length);
     /* ReturnIfAbrupt */if (_k instanceof Completion) {
@@ -74345,7 +74384,7 @@ ${' '.repeat(startIndex - lineStart)}${'^'.repeat(Math.max(endIndex - startIndex
   StringProto_at.section = 'https://tc39.es/ecma262/#sec-string.prototype.at';
   function bootstrapStringPrototype(realmRec) {
     const proto = StringCreate('', realmRec.Intrinsics['%Object.prototype%']);
-    assignProps(realmRec, proto, [['charAt', StringProto_charAt, 1], ['charCodeAt', StringProto_charCodeAt, 1], ['codePointAt', StringProto_codePointAt, 1], ['concat', StringProto_concat, 1], ['endsWith', StringProto_endsWith, 1], ['includes', StringProto_includes, 1], ['indexOf', StringProto_indexOf, 1], ['isWellFormed', StringProto_isWellFormed, 0], ['at', StringProto_at, 1], ['lastIndexOf', StringProto_lastIndexOf, 1], ['localeCompare', StringProto_localeCompare, 1], ['match', StringProto_match, 1], ['matchAll', StringProto_matchAll, 1], ['normalize', StringProto_normalize, 0], ['padEnd', StringProto_padEnd, 1], ['padStart', StringProto_padStart, 1], ['repeat', StringProto_repeat, 1], ['replace', StringProto_replace, 2], ['replaceAll', StringProto_replaceAll, 2], ['search', StringProto_search, 1], ['slice', StringProto_slice, 2], ['split', StringProto_split, 2], ['startsWith', StringProto_startsWith, 1], ['substring', StringProto_substring, 2], ['toLocaleLowerCase', StringProto_toLocaleLowerCase, 0], ['toLocaleUpperCase', StringProto_toLocaleUpperCase, 0], ['toLowerCase', StringProto_toLowerCase, 0], ['toString', StringProto_toString, 0], ['toUpperCase', StringProto_toUpperCase, 0], ['toWellFormed', StringProto_toWellFormed, 0], ['trim', StringProto_trim, 0], ['trimEnd', StringProto_trimEnd, 0], ['trimStart', StringProto_trimStart, 0], ['valueOf', StringProto_valueOf, 0], [wellKnownSymbols.iterator, StringProto_iterator, 0]]);
+    assignProps(realmRec, proto, [['charAt', StringProto_charAt, 1], ['charCodeAt', StringProto_charCodeAt, 1], ['codePointAt', StringProto_codePointAt, 1], ['concat', StringProto_concat, 1], ['endsWith', StringProto_endsWith, 1], ['includes', StringProto_includes, 1], ['indexOf', StringProto_indexOf, 1], ['isWellFormed', StringProto_isWellFormed, 0], ['at', StringProto_at, 1], ['lastIndexOf', StringProto_lastIndexOf, 1], ['localeCompare', StringProto_localeCompare, 1], ['match', StringProto_match, 1], ['matchAll', StringProto_matchAll, 1], ['normalize', StringProto_normalize, 0], ['padEnd', StringProto_padEnd, 1], ['padStart', StringProto_padStart, 1], ['repeat', StringProto_repeat, 1], ['replace', StringProto_replace, 2], ['replaceAll', StringProto_replaceAll, 2], ['search', StringProto_search, 1], ['slice', StringProto_slice, 2], ['split', StringProto_split, 2], ['startsWith', StringProto_startsWith, 1], ['substr', StringProto_substr, 2], ['substring', StringProto_substring, 2], ['toLocaleLowerCase', StringProto_toLocaleLowerCase, 0], ['toLocaleUpperCase', StringProto_toLocaleUpperCase, 0], ['toLowerCase', StringProto_toLowerCase, 0], ['toString', StringProto_toString, 0], ['toUpperCase', StringProto_toUpperCase, 0], ['toWellFormed', StringProto_toWellFormed, 0], ['trim', StringProto_trim, 0], ['trimEnd', StringProto_trimEnd, 0], ['trimStart', StringProto_trimStart, 0], ['valueOf', StringProto_valueOf, 0], [wellKnownSymbols.iterator, StringProto_iterator, 0]]);
     realmRec.Intrinsics['%String.prototype%'] = proto;
   }
 
