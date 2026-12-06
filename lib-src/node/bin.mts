@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { start } from 'node:repl';
-import { readFileSync, writeSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   format as _format, inspect as _inspect, parseArgs, styleText,
@@ -42,8 +42,8 @@ import {
 } from '#self';
 
 const packageJson = createRequire(import.meta.url)('../../package.json');
-const writeStdout = (text: string) => writeSync(process.stdout.fd, text);
-const writeStderr = (text: string) => writeSync(process.stderr.fd, text);
+const writeStdout = (text: string) => process.stdout.write(text);
+const writeStderr = (text: string) => process.stderr.write(text);
 const help = () => `
 engine262 v${packageJson.version}
 
