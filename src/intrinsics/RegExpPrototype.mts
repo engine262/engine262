@@ -133,6 +133,13 @@ export function* RegExpBuiltinExec(R: RegExpObject, S: string): ValueEvaluator<N
       lastIndex = AdvanceStringIndex(S, lastIndex, fullUnicode);
     } else {
       Assert(r instanceof RegExpState);
+      if (fullUnicode) {
+        // tc39/ecma262#4111: lastIndex may point mid-surrogate-pair
+        // We should move it to the start of the code point that contains it.
+        lastIndex = GetStringIndex(S, input, inputIndex);
+      } else {
+        lastIndex = inputIndex;
+      }
       matchSucceeded = true;
     }
   }
