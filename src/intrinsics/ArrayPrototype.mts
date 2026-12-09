@@ -669,6 +669,8 @@ function* ArrayProto_sort([comparator = Value.undefined]: Arguments, { thisValue
   const obj = Q(ToObject(thisValue));
   const length = Q(yield* LengthOfArrayLike(obj));
 
+  if (length <= 1) return obj;
+
   const SortCompare = function* SortCompare(x: Value, y: Value) {
     return yield* CompareArrayElements(x, y, comparator);
   };
