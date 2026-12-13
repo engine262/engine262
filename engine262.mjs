@@ -1,5 +1,5 @@
 /*!
- * engine262 0.0.1 a34772a6dc7dde0c9bc2811e7fb1cc1561281627
+ * engine262 0.0.1 647dc4ad005057984782ed2047ff3d85b3679392
  *
  * Copyright (c) 2018 engine262 Contributors
  * 
@@ -23629,7 +23629,7 @@ class ConcreteStringSet extends CharSet {
     const chars = new Set();
     const strings = new Set();
     for (const charOrString of charOrStrings) {
-      if (charOrString.length <= 1 || charOrString.length === 2 && Array.from(charOrString).length === 1) {
+      if (charOrString.length === 1 || charOrString.length === 2 && Array.from(charOrString).length === 1) {
         chars.add(charOrString);
       } else {
         strings.add(charOrString);
@@ -24022,12 +24022,13 @@ function CompileAtom(node, rer, direction) {
           /* Assert */ /* node:coverage ignore next */if (!!cc.Invert) throw new Assert.Error("!cc.Invert");
           const lm = [];
           // For each CharSetElement s in cs containing more than 1 character, iterating in descending order of length, do
-          for (const s of cs.getStrings().sort((a, b) => b.length - a.length)) {
+          for (const s of cs.getStrings().filter(s => s.length > 0).sort((a, b) => b.length - a.length)) {
+            const codePointOfS = Unicode.iterateByCodePoint(s);
             // Let cs2 be a one-element CharSet containing the last code point of s.
-            const cs2 = new ConcreteCharSet([s.at(-1)]);
+            const cs2 = new ConcreteCharSet([codePointOfS.at(-1)]);
             let m2 = CharacterSetMatcher(rer, cs2, false, direction);
             // For each code point c1 in s, iterating backwards from its second-to-last code point, do
-            for (const c1 of Unicode.iterateByCodePoint(s).reverse().slice(1)) {
+            for (const c1 of codePointOfS.reverse().slice(1)) {
               const cs1 = new ConcreteCharSet([c1]);
               const m1 = CharacterSetMatcher(rer, cs1, false, direction);
               m2 = MatchSequence(m1, m2, direction);
@@ -24118,7 +24119,7 @@ function CompileAtom(node, rer, direction) {
           }
           const lm = [];
           // For each CharSetElement s in cs containing more than 1 character, iterating in descending order of length, do
-          for (const s of cs.getStrings().sort((a, b) => b.length - a.length)) {
+          for (const s of cs.getStrings().filter(s => s.length > 0).sort((a, b) => b.length - a.length)) {
             const codePointOfS = Unicode.iterateByCodePoint(s);
             // Let cs2 be a one-element CharSet containing the last code point of s.
             const cs2 = new ConcreteCharSet([codePointOfS.at(-1)]);
@@ -60801,6 +60802,7 @@ function* ArrayProto_sort([comparator = Value.undefined], {
     _length22 = _length22.Value;
   }
   const length = _length22;
+  if (length <= 1) return obj;
   const SortCompare = function* SortCompare(x, y) {
     return yield* CompareArrayElements(x, y, comparator);
   };
