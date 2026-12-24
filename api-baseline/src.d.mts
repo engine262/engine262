@@ -2023,7 +2023,7 @@ export declare abstract class ExpressionParser extends FunctionParser {
     /** https://tc39.es/ecma262/#sec-class-definitions */
     parseClass(decoratorsAttachedToClassDeclaration: null | readonly ParseNode.Decorator[], isExpression: boolean): ParseNode.ClassLike;
     parseClassTail(): ParseNode.ClassTail;
-    parseClassElement(): ParseNode.ClassElement;
+    parseClassElement(isDerivedClass: boolean): ParseNode.ClassElement;
     parseClassExpression(): ParseNode.ClassExpression;
     parseTemplateLiteral(tagged?: boolean): ParseNode.TemplateLiteral;
     parseRegularExpressionLiteral(): ParseNode.RegularExpressionLiteral;
@@ -2031,9 +2031,9 @@ export declare abstract class ExpressionParser extends FunctionParser {
     parsePropertyName(): ParseNode.PropertyNameLike;
     private tokenIsPropertyName;
     parseClassElementName(): ParseNode.ClassElementName;
-    parseBracketedDefinition(type: 'class element'): ParseNode.ClassElement;
+    parseBracketedDefinition(type: 'class element', isDerivedClass: boolean): ParseNode.ClassElement;
     parseBracketedDefinition(type: 'property'): ParseNode.PropertyDefinitionLike;
-    parseBracketedDefinition(type: 'property' | 'class element'): ParseNode.PropertyDefinitionLike | ParseNode.ClassElement;
+    parseBracketedDefinition(type: 'property' | 'class element', isDerivedClass?: boolean): ParseNode.PropertyDefinitionLike | ParseNode.ClassElement;
     parseDecorators(): ParseNode.Decorator[] | null;
     parseDecorator(): ParseNode.Decorator | undefined;
 }
