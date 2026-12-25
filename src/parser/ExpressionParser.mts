@@ -1042,7 +1042,6 @@ export abstract class ExpressionParser extends FunctionParser {
       node.ClassBody = null;
     } else {
       node.ClassBody = this.scope.with({
-        superCall: !!node.ClassHeritage,
         private: true,
       }, () => {
         const ClassBody: Mutable<ParseNode.ClassElementList> = [];
@@ -1053,7 +1052,7 @@ export abstract class ExpressionParser extends FunctionParser {
         const staticPrivates = new Set();
         const instancePrivates = new Set();
         while (!this.eat(Token.RBRACE)) {
-          const m = this.parseClassElement();
+          const m = this.parseClassElement(!!node.ClassHeritage);
           ClassBody.push(m);
           while (this.eat(Token.SEMICOLON)) {
             // nothing
@@ -1121,7 +1120,7 @@ export abstract class ExpressionParser extends FunctionParser {
     return this.finishNode(node, 'ClassTail');
   }
 
-  parseClassElement(): ParseNode.ClassElement {
+  parseClassElement(isDerivedClass: boolean): ParseNode.ClassElement {
     let element;
     if (this.test('static') && this.testAhead(Token.LBRACE)) {
       const node = this.startNode<ParseNode.ClassStaticBlock>();
@@ -1146,7 +1145,7 @@ export abstract class ExpressionParser extends FunctionParser {
       node.ClassStaticBlockBody = this.finishNode(ClassStaticBlockBody, 'ClassStaticBlockBody');
       element = this.finishNode(node, 'ClassStaticBlock');
     } else {
-      element = this.parseBracketedDefinition('class element');
+      element = this.parseBracketedDefinition('class element', isDerivedClass);
     }
     return element;
   }
@@ -1414,13 +1413,13 @@ export abstract class ExpressionParser extends FunctionParser {
   //   `async` [no LineTerminator here] ClassElementName `(` UniqueFormalParameters `)` `{` AsyncBody `}`
   // AsyncGeneratorMethod :
   //   `async` [no LineTerminator here] `*` ClassElementName `(` UniqueFormalParameters `)` `{` AsyncGeneratorBody `}`
-  parseBracketedDefinition(type: 'class element'): ParseNode.ClassElement;
+  parseBracketedDefinition(type: 'class element', isDerivedClass: boolean): ParseNode.ClassElement;
 
   parseBracketedDefinition(type: 'property'): ParseNode.PropertyDefinitionLike;
 
-  parseBracketedDefinition(type: 'property' | 'class element'): ParseNode.PropertyDefinitionLike | ParseNode.ClassElement;
+  parseBracketedDefinition(type: 'property' | 'class element', isDerivedClass?: boolean): ParseNode.PropertyDefinitionLike | ParseNode.ClassElement;
 
-  parseBracketedDefinition(type: 'property' | 'class element'): ParseNode.PropertyDefinitionLike | ParseNode.ClassElement {
+  parseBracketedDefinition(type: 'property' | 'class element', isDerivedClass = false): ParseNode.PropertyDefinitionLike | ParseNode.ClassElement {
     const node = this.startNode<ParseNode.PropertyDefinitionLike | ParseNode.ClassElement>();
 
     if (type === 'property' && this.eat(Token.ELLIPSIS)) {
@@ -1524,7 +1523,13 @@ export abstract class ExpressionParser extends FunctionParser {
       )) {
         node.accessor = isAccessorField;
         node.ClassElementName = firstName;
-        node.Initializer = this.scope.with({ superProperty: true, await: false, yield: false }, () => this.parseInitializerOpt());
+        node.Initializer = this.scope.with({
+          superProperty: true,
+          superCall: false,
+          newTarget: true,
+          await: false,
+          yield: false,
+        }, () => this.parseInitializerOpt());
         const argumentNode = node.Initializer && ContainsArguments(node.Initializer);
         if (argumentNode) {
           this.addEarlyError(Throw.SyntaxError('Invalid use of arguments'), argumentNode);
@@ -1566,10 +1571,18 @@ export abstract class ExpressionParser extends FunctionParser {
       node.ClassElementName = firstName;
     }
 
+    // Only the constructor of a derived class can contain a SuperCall, in its parameters or in its body.
+    const isDerivedConstructor = isDerivedClass
+      && !isSpecialMethod
+      && !node.static
+      && ((node.ClassElementName.type === 'IdentifierName' && node.ClassElementName.name === 'constructor')
+        || (node.ClassElementName.type === 'StringLiteral' && node.ClassElementName.value === 'constructor'));
+
     this.scope.with({
       lexical: true,
       variable: true,
       superProperty: true,
+      superCall: isDerivedConstructor,
       newTarget: true,
       await: isAsync,
       yield: isGenerator,
@@ -1590,29 +1603,20 @@ export abstract class ExpressionParser extends FunctionParser {
         node.UniqueFormalParameters = this.parseUniqueFormalParameters();
       }
 
-      this.scope.with({
-        superCall: !isSpecialMethod
-                   && !node.static
-                   && node.ClassElementName
-                   && ((node.ClassElementName.type === 'IdentifierName' && node.ClassElementName.name === 'constructor')
-                    || (node.ClassElementName.type === 'StringLiteral' && node.ClassElementName.value === 'constructor'))
-                   && this.scope.hasSuperCall(),
-      }, () => {
-        const body = this.parseFunctionBody(isAsync, isGenerator, false);
-        // Unsafe cast below
-        if (!isAsync && !isGenerator) {
-          (node as ParseNode.Unfinished<ParseNode.MethodDefinition>).FunctionBody = body as ParseNode.FunctionBody;
-        } else if (isAsync && !isGenerator) {
-          (node as ParseNode.Unfinished<ParseNode.AsyncMethod>).AsyncBody = body as ParseNode.AsyncBody;
-        } else if (!isAsync && isGenerator) {
-          (node as ParseNode.Unfinished<ParseNode.GeneratorMethod>).GeneratorBody = body as ParseNode.GeneratorBody;
-        } else if (isAsync && isGenerator) {
-          (node as ParseNode.Unfinished<ParseNode.AsyncGeneratorMethod>).AsyncGeneratorBody = body as ParseNode.AsyncGeneratorBody;
-        }
-        if (node.UniqueFormalParameters || node.PropertySetParameterList) {
-          this.validateFormalParameters(node.UniqueFormalParameters || node.PropertySetParameterList!, body, true);
-        }
-      });
+      const body = this.parseFunctionBody(isAsync, isGenerator, false);
+      // Unsafe cast below
+      if (!isAsync && !isGenerator) {
+        (node as ParseNode.Unfinished<ParseNode.MethodDefinition>).FunctionBody = body as ParseNode.FunctionBody;
+      } else if (isAsync && !isGenerator) {
+        (node as ParseNode.Unfinished<ParseNode.AsyncMethod>).AsyncBody = body as ParseNode.AsyncBody;
+      } else if (!isAsync && isGenerator) {
+        (node as ParseNode.Unfinished<ParseNode.GeneratorMethod>).GeneratorBody = body as ParseNode.GeneratorBody;
+      } else if (isAsync && isGenerator) {
+        (node as ParseNode.Unfinished<ParseNode.AsyncGeneratorMethod>).AsyncGeneratorBody = body as ParseNode.AsyncGeneratorBody;
+      }
+      if (node.UniqueFormalParameters || node.PropertySetParameterList) {
+        this.validateFormalParameters(node.UniqueFormalParameters || node.PropertySetParameterList!, body, true);
+      }
     });
 
     let name: ParseNode.MethodDefinitionLike['type'];

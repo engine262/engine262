@@ -92,6 +92,8 @@ export abstract class FunctionParser extends IdentifierParser {
       variableFunctions: true,
       parameters: false,
       classStaticBlock: false,
+      superProperty: false,
+      superCall: false,
       newTarget: true,
     }, () => {
       this.scope.arrowInfoStack.push(null);
