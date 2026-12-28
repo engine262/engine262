@@ -183,6 +183,8 @@ export function LocalTime(tv: FiniteTimeValue): IntegralNumber {
 /** https://tc39.es/ecma262/#sec-utc-t */
 export function UTC(t: Num): TimeValue {
   if (!Number.isFinite(t)) return NaN as NaN;
+  // Every caller applies TimeClip and offsets are shorter than a day, so the result is NaN anyway.
+  if (Math.abs(t) > 8.64e15 + Number(MillisecondsPerDay)) return NaN as NaN;
   const systemTimeZoneIdentifier = SystemTimeZoneIdentifier();
   const parseResult = X(ParseTimeZoneIdentifier(systemTimeZoneIdentifier));
   let offsetNanoseconds: bigint;
