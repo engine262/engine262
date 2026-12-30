@@ -285,6 +285,7 @@ export interface Throw {
   | 'Invalid length'
   | 'Invalid month'
   | 'Invalid receiver'
+  | 'Invalid string length'
   | 'Invalid surrogate pair'
   | 'Invalid template escape'
   | 'Invalid time'

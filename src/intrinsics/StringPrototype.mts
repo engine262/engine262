@@ -337,11 +337,12 @@ function* StringProto_repeat([count = Value.undefined]: Arguments, { thisValue }
   if (n === 0) {
     return Value('');
   }
-  let T = '';
-  for (let i = 0; i < n; i += 1) {
-    T += S;
+  try {
+    return Value(S.repeat(n));
+  } catch {
+    // The host cannot create a string of this length.
+    return Throw.RangeError('Invalid string length');
   }
-  return Value(T);
 }
 
 /** https://tc39.es/ecma262/#sec-string.prototype.replace */

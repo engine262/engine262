@@ -1,7 +1,7 @@
 import { Value } from '../value.mts';
 import { Q } from '../completion.mts';
 import {
-  Assert, ToString, ToLength, R,
+  Assert, ToString, ToLength, R, Throw,
   type PlainEvaluator,
 } from '#self';
 
@@ -28,11 +28,16 @@ export function* StringPad(_string: string | Value, maxLength: Value, fillString
     return string;
   }
   const fillLen = intMaxLength - stringLength;
-  const stringFiller = filler.repeat(Math.ceil(fillLen / filler.length));
-  const truncatedStringFiller = stringFiller.slice(0, fillLen);
-  if (placement === 'start') {
-    return truncatedStringFiller + string;
-  } else {
-    return string + truncatedStringFiller;
+  try {
+    const stringFiller = filler.repeat(Math.ceil(fillLen / filler.length));
+    const truncatedStringFiller = stringFiller.slice(0, fillLen);
+    if (placement === 'start') {
+      return truncatedStringFiller + string;
+    } else {
+      return string + truncatedStringFiller;
+    }
+  } catch {
+    // The host cannot create a string of this length.
+    return Throw.RangeError('Invalid string length');
   }
 }
