@@ -383,6 +383,7 @@ export abstract class FunctionParser extends IdentifierParser {
       return: true,
       await: isAsync,
       yield: isGenerator,
+      in: true,
       label: 'boundary',
     }, () => {
       node.directives = [];

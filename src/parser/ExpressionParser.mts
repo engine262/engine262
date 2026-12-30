@@ -1596,6 +1596,7 @@ export abstract class ExpressionParser extends FunctionParser {
       } else if (isSpecialMethod && isSetter) {
         this.expect(Token.LPAREN);
         node.PropertySetParameterList = [this.parseFormalParameter()];
+        this.scope.declare(node.PropertySetParameterList, 'parameter');
         this.expect(Token.RPAREN);
         node.UniqueFormalParameters = null;
       } else {

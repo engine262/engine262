@@ -158,13 +158,22 @@ export abstract class StatementParser extends ExpressionParser {
     this.semicolon();
 
     this.scope.declare(node.BindingList, 'lexical');
-    node.BindingList.forEach((b) => {
-      if (node.LetOrConst === 'const' && !b.Initializer) {
+    this.validateInitializers(node.BindingList, node.LetOrConst);
+
+    return this.finishNode(node, 'LexicalDeclaration');
+  }
+
+  private validateInitializers(list: ParseNode.BindingList | ParseNode.VariableDeclarationList, kind: 'var' | 'let' | 'const') {
+    list.forEach((b) => {
+      if (b.Initializer) {
+        return;
+      }
+      if (b.BindingPattern) {
+        this.addEarlyError(Throw.SyntaxError('Missing initializer in destructuring declaration'), b);
+      } else if (kind === 'const') {
         this.addEarlyError(Throw.SyntaxError('Missing initializer in const declaration'), b);
       }
     });
-
-    return this.finishNode(node, 'LexicalDeclaration');
   }
 
   // UsingDeclaration :
@@ -247,9 +256,9 @@ export abstract class StatementParser extends ExpressionParser {
   parseBindingPattern(): ParseNode.BindingPattern {
     switch (this.peek().type) {
       case Token.LBRACE:
-        return this.parseObjectBindingPattern();
+        return this.scope.with({ in: true }, () => this.parseObjectBindingPattern());
       case Token.LBRACK:
-        return this.parseArrayBindingPattern();
+        return this.scope.with({ in: true }, () => this.parseArrayBindingPattern());
       default:
         return this.unexpected();
     }
@@ -294,6 +303,9 @@ export abstract class StatementParser extends ExpressionParser {
     } else {
       if (name.type !== 'IdentifierName') {
         this.unexpected(name);
+      }
+      if (this.isStrictMode() && (name.name === 'eval' || name.name === 'arguments')) {
+        this.addEarlyError(Throw.SyntaxError('$1 cannot be used as an identifier in strict mode', name.name), name);
       }
       this.validateIdentifier(name.name, node);
     }
@@ -682,7 +694,7 @@ export abstract class StatementParser extends ExpressionParser {
         }
         // here we parsed at `for (using = expr()`
         //                              ^ here
-        const list = this.parseBindingList(false);
+        const list = this.scope.with({ in: false }, () => this.parseBindingList(false));
         this.scope.declare(list, 'lexical');
 
         // for (using ident1 = expr; condition; update) {}
@@ -730,19 +742,13 @@ export abstract class StatementParser extends ExpressionParser {
           this.expect(Token.CONST);
           inner.LetOrConst = 'const';
         }
-        const list = this.parseBindingList();
+        const list = this.scope.with({ in: false }, () => this.parseBindingList());
         this.scope.declare(list, 'lexical');
         if (list.length > 1 || this.test(Token.SEMICOLON)) {
           if (isAwait) {
             this.raise(Throw.SyntaxError('For-await syntax is only valid with for-of loops'));
           }
-          if (inner.LetOrConst === 'const') {
-            list.forEach((b) => {
-              if (!b.Initializer) {
-                this.addEarlyError(Throw.SyntaxError('Missing initializer in const declaration'), b);
-              }
-            });
-          }
+          this.validateInitializers(list, inner.LetOrConst!);
           inner.BindingList = list;
           node.LexicalDeclaration = this.finishNode(inner, 'LexicalDeclaration');
           this.expect(Token.SEMICOLON);
@@ -766,11 +772,14 @@ export abstract class StatementParser extends ExpressionParser {
       if (this.eat(Token.VAR)) {
         if (isAwait) {
           node.ForBinding = this.parseForBinding();
+          this.scope.declare(node.ForBinding, 'variable');
           this.expect('of');
           return this.parseForOfStatementTail(node, true);
         }
-        const list = this.parseVariableDeclarationList(false);
+        const list = this.scope.with({ in: false }, () => this.parseVariableDeclarationList(false));
+        this.scope.declare(list, 'variable');
         if (list.length > 1 || this.test(Token.SEMICOLON)) {
+          this.validateInitializers(list, 'var');
           node.VariableDeclarationList = list;
           this.expect(Token.SEMICOLON);
           const tail = this.parseForStatementTail();
@@ -793,6 +802,7 @@ export abstract class StatementParser extends ExpressionParser {
       }
 
       // for (some_lhs_to_update ...
+      const startsWithLet = this.test('let') && !this.peek().escaped;
       this.scope.pushAssignmentInfo('for');
       const expression = this.scope.with({ in: false }, () => this.parseExpression());
       const validateLHS = (n: ParseNode) => {
@@ -816,7 +826,8 @@ export abstract class StatementParser extends ExpressionParser {
       // `for (\u0061sync of values) {}`
       // `for await (async of values) {}`
       // but not `for (async of values) {}`, which is excluded by the lookahead restriction.
-      if ((!isExactlyAsync || isAwait) && this.eat('of')) {
+      // `for (let.x of values) {}` is excluded as well, but not `for (let.x in value) {}`.
+      if ((!isExactlyAsync || isAwait) && !startsWithLet && this.eat('of')) {
         assignmentInfo.clear();
         validateLHS(expression);
         node.LeftHandSideExpression = expression as ParseNode.LeftHandSideExpression; // NOTE: unsound cast
