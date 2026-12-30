@@ -92,12 +92,12 @@ export abstract class FunctionParser extends IdentifierParser {
       variableFunctions: true,
       parameters: false,
       classStaticBlock: false,
+      noAwaitExpression: false,
       superProperty: false,
       superCall: false,
       newTarget: true,
+      arrowInfo: 'boundary',
     }, () => {
-      this.scope.arrowInfoStack.push(null);
-
       node.FormalParameters = this.parseFormalParameters();
 
       const body = this.parseFunctionBody(isAsync, isGenerator, false);
@@ -118,8 +118,6 @@ export abstract class FunctionParser extends IdentifierParser {
       }
 
       this.validateFormalParameters(node.FormalParameters, body);
-
-      this.scope.arrowInfoStack.pop();
     });
 
     const name = `${isAsync ? 'Async' : ''}${isGenerator ? 'Generator' : 'Function'}${isExpression ? 'Expression' : 'Declaration'}` as const;
@@ -301,9 +299,11 @@ export abstract class FunctionParser extends IdentifierParser {
       node.ArrowParameters = this.scope.with({
         parameters: true,
       }, () => Arguments.map((p) => this.convertArrowParameter(p)));
-      this.scope.enterArrowBody();
-      const body = this.parseConciseBody(isAsync);
-      this.scope.exitArrowBody();
+      const body = this.scope.with({
+        parameters: false,
+        noAwaitExpression: false,
+        arrowInfo: 'boundary',
+      }, () => this.parseConciseBody(isAsync));
       this.validateFormalParameters(node.ArrowParameters, body, true);
       let bodyType: 'ConciseBody' | 'AsyncConciseBody';
       if (body.type === 'FunctionBody') {
@@ -328,7 +328,7 @@ export abstract class FunctionParser extends IdentifierParser {
     }
     const asyncBody = this.startNode<ParseNode.ConciseBody | ParseNode.AsyncConciseBody>();
     const exprBody = this.startNode<ParseNode.ExpressionBody>();
-    this.scope.with({ await: isAsync }, () => {
+    this.scope.with({ return: true, await: isAsync, yield: false }, () => {
       exprBody.AssignmentExpression = this.parseAssignmentExpression();
     });
     asyncBody.ExpressionBody = this.finishNode(exprBody, 'ExpressionBody');

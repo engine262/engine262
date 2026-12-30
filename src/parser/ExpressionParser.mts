@@ -60,16 +60,6 @@ export abstract class ExpressionParser extends FunctionParser {
     return node;
   }
 
-  private isParsingArrowParameterCandidate() {
-    if (this.scope.inParameters()) {
-      return true;
-    }
-    if (this.scope.inArrowParameterCandidate() && !this.scope.inArrowBody()) {
-      return true;
-    }
-    return this.scope.assignmentInfoStack.some((info) => info.type === 'arrow');
-  }
-
   // Expression :
   //   AssignmentExpression
   //   Expression `,` AssignmentExpression
@@ -114,7 +104,7 @@ export abstract class ExpressionParser extends FunctionParser {
       // `async` [no LineTerminator here] IdentifierReference [no LineTerminator here] `=>`
       if (left.name === 'async'
           && !left.escaped
-          && this.test(Token.IDENTIFIER)
+          && (this.test(Token.IDENTIFIER) || this.test(Token.YIELD))
           && !this.peek().hadLineTerminatorBefore
           && this.testAhead(Token.ARROW)
           && !this.peekAhead().hadLineTerminatorBefore) {
@@ -281,9 +271,7 @@ export abstract class ExpressionParser extends FunctionParser {
         }
       }
     }
-    if (this.isParsingArrowParameterCandidate()) {
-      this.scope.arrowInfo?.yieldExpressions.push(node as ParseNode.YieldExpression);
-    }
+    this.scope.arrowInfo?.yieldExpressions.push(node as ParseNode.YieldExpression);
     return this.finishNode(node, 'YieldExpression');
   }
 
@@ -524,19 +512,24 @@ export abstract class ExpressionParser extends FunctionParser {
     });
   }
 
+  // ClassStaticBlockBody : ClassStaticBlockStatementList
+  //   It is a Syntax Error if ContainsAwait of ClassStaticBlockStatementList is true.
+  validateAwaitInStaticBlock() {
+    if (this.scope.isAwaitExpressionDisallowed()) {
+      this.addEarlyError(Throw.SyntaxError('await cannot be used in class static block'));
+    }
+  }
+
   // AwaitExpression : `await` UnaryExpression
   parseAwaitExpression(): ParseNode.AwaitExpression {
     if (this.scope.inParameters()) {
       this.addEarlyError(Throw.SyntaxError('await cannot be used in formal parameters'));
-    } else if (this.scope.inClassStaticBlock()) {
-      this.addEarlyError(Throw.SyntaxError('await cannot be used in class static block'));
     }
+    this.validateAwaitInStaticBlock();
     const node = this.startNode<ParseNode.AwaitExpression>();
     this.expect(Token.AWAIT);
     node.UnaryExpression = this.parseUnaryExpression();
-    if (this.isParsingArrowParameterCandidate()) {
-      this.scope.arrowInfo?.awaitExpressions.push(node as ParseNode.AwaitExpression);
-    }
+    this.scope.arrowInfo?.awaitExpressions.push(node as ParseNode.AwaitExpression);
     if (!this.scope.hasReturn()) {
       this.state.hasTopLevelAwait = true;
     }
@@ -679,15 +672,17 @@ export abstract class ExpressionParser extends FunctionParser {
             && !this.peek().hadLineTerminatorBefore;
           if (couldBeArrow) {
             this.scope.pushArrowInfo(true);
-            this.scope.enterArrowParameterCandidate();
           }
           const { Arguments, trailingComma } = this.parseArguments();
           node.CallExpression = result;
           node.Arguments = Arguments;
           if (couldBeArrow) {
-            this.scope.exitArrowParameterCandidate();
             node.arrowInfo = this.scope.popArrowInfo();
             node.arrowInfo.hasTrailingComma = trailingComma;
+            if (!this.test(Token.ARROW) || this.peek().hadLineTerminatorBefore) {
+              // It is a call of a function named async, which can be in the parameters of another arrow function.
+              this.scope.arrowInfo?.merge(node.arrowInfo);
+            }
           }
           finished = this.finishNode(node, 'CallExpression');
           break;
@@ -1139,6 +1134,9 @@ export abstract class ExpressionParser extends FunctionParser {
           newTarget: true,
           label: 'boundary',
           classStaticBlock: true,
+          noAwaitExpression: true,
+          parameters: false,
+          arrowInfo: 'boundary',
         },
         () => this.parseStatementList(Token.RBRACE),
       );
@@ -1529,6 +1527,8 @@ export abstract class ExpressionParser extends FunctionParser {
           newTarget: true,
           await: false,
           yield: false,
+          parameters: false,
+          arrowInfo: 'boundary',
         }, () => this.parseInitializerOpt());
         const argumentNode = node.Initializer && ContainsArguments(node.Initializer);
         if (argumentNode) {
@@ -1587,6 +1587,9 @@ export abstract class ExpressionParser extends FunctionParser {
       await: isAsync,
       yield: isGenerator,
       classStaticBlock: false,
+      noAwaitExpression: false,
+      parameters: false,
+      arrowInfo: 'boundary',
     }, () => {
       if (isSpecialMethod && isGetter) {
         this.expect(Token.LPAREN);
