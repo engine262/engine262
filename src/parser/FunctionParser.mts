@@ -190,7 +190,7 @@ export abstract class FunctionParser extends IdentifierParser {
           for (const [i, p] of asOld.ElementList.entries()) {
             const c = this.convertArrowParameter(p);
             if (c.type === 'BindingRestElement') {
-              if (i !== asOld.ElementList.length - 1) {
+              if (i !== asOld.ElementList.length - 1 || asOld.hasTrailingComma) {
                 this.addEarlyError(Throw.SyntaxError('Rest element must be last element'), c);
               }
               asNew.BindingRestElement = c;
@@ -209,9 +209,12 @@ export abstract class FunctionParser extends IdentifierParser {
         const BindingPattern = this.repurpose(node, 'ObjectBindingPattern', (asNew, asOld, asPartial) => {
           const BindingPropertyList: Mutable<ParseNode.BindingPropertyList> = [];
           asNew.BindingPropertyList = BindingPropertyList;
-          for (const p of asOld.PropertyDefinitionList) {
+          for (const [i, p] of asOld.PropertyDefinitionList.entries()) {
             const c = this.convertArrowParameter(p);
             if (c.type === 'BindingRestProperty') {
+              if (i !== asOld.PropertyDefinitionList.length - 1 || asOld.hasTrailingComma) {
+                this.addEarlyError(Throw.SyntaxError('Rest property must be last property'), c);
+              }
               asNew.BindingRestProperty = c;
             } else {
               BindingPropertyList.push(c);
@@ -225,6 +228,9 @@ export abstract class FunctionParser extends IdentifierParser {
         return this.finishNode(BindingElement, 'BindingElement');
       }
       case 'AssignmentExpression': {
+        if (node.AssignmentOperator !== '=') {
+          this.unexpected(node);
+        }
         const result = this.convertArrowParameter(node.LeftHandSideExpression) as ParseNode.Unfinished<ParseNode.SingleNameBinding | ParseNode.BindingElement>;
         result.Initializer = node.AssignmentExpression;
         return result as ParseNode.SingleNameBinding | ParseNode.BindingElement;
@@ -240,6 +246,9 @@ export abstract class FunctionParser extends IdentifierParser {
       case 'PropertyDefinition': {
         let BindingProperty: ParseNode.BindingProperty | ParseNode.BindingRestProperty;
         if (node.PropertyName === null) {
+          if (node.AssignmentExpression.type !== 'IdentifierReference') {
+            this.unexpected(node.AssignmentExpression);
+          }
           BindingProperty = this.repurpose(node, 'BindingRestProperty', (asNew, asOld, asPartial) => {
             asNew.BindingIdentifier = this.repurpose(asOld.AssignmentExpression, 'BindingIdentifier');
             delete asPartial.AssignmentExpression;
@@ -270,8 +279,7 @@ export abstract class FunctionParser extends IdentifierParser {
         return BindingRestElement;
       }
       default:
-        this.addEarlyError(Throw.SyntaxError('Unexpected token'), node);
-        return node;
+        return this.unexpected(node);
     }
   }
 
@@ -300,7 +308,12 @@ export abstract class FunctionParser extends IdentifierParser {
     }, () => {
       node.ArrowParameters = this.scope.with({
         parameters: true,
-      }, () => Arguments.map((p) => this.convertArrowParameter(p)));
+      }, () => Arguments.map((p, i) => {
+        if (p.type === 'AssignmentRestElement' && i !== Arguments.length - 1) {
+          this.addEarlyError(Throw.SyntaxError('Rest element must be last element'), p);
+        }
+        return this.convertArrowParameter(p);
+      }));
       this.scope.enterArrowBody();
       const body = this.parseConciseBody(isAsync);
       this.scope.exitArrowBody();
