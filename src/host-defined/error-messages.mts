@@ -307,6 +307,7 @@ export interface Throw {
   | 'Missing catch or finally clause in try statement'
   | 'Missing initializer in await using declaration'
   | 'Missing initializer in const declaration'
+  | 'Missing initializer in destructuring declaration'
   | 'Missing initializer in using declaration'
   | 'Module export name contains invalid Unicode'
   | 'Module source is not available'
