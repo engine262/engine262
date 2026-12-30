@@ -335,8 +335,8 @@ function* RegExpProto_match([string = Value.undefined]: Arguments, { thisValue }
     // a. Return ? RegExpExec(rx, S).
     return Q(yield* RegExpExec(rx, S));
   } else { // 6. Else,
-    // a. If flags contains "u", let fullUnicode be true. Otherwise, let fullUnicode be false.
-    const fullUnicode = flags.includes('u');
+    // a. If flags contains "u" or flags contains "v", let fullUnicode be true. Otherwise, let fullUnicode be false.
+    const fullUnicode = flags.includes('u') || flags.includes('v');
     // b. Perform ? Set(rx, "lastIndex", +0𝔽, true).
     Q(yield* Set(rx, 'lastIndex', F(+0), true));
     // c. Let A be ! ArrayCreate(0).
@@ -537,7 +537,7 @@ function* RegExpProto_split([string = Value.undefined, limit = Value.undefined]:
   const C = Q(yield* SpeciesConstructor(rx, surroundingAgent.intrinsic('%RegExp%')));
   const flagsValue = Q(yield* Get(rx, 'flags'));
   const flags = Q(yield* ToString(flagsValue));
-  const unicodeMatching = flags.includes('u');
+  const unicodeMatching = flags.includes('u') || flags.includes('v');
   const newFlags = flags.includes('y') ? Value(flags) : Value(`${flags}y`);
   const splitter = Q(yield* Construct(C, [rx, newFlags]));
 

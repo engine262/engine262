@@ -186,56 +186,45 @@ export class RegExpParser {
     return node;
   }
 
-  // in case ((?<a>x)|(?<a>y))|b, after we check the inner Disjunction, we need to mark them as safe,
-  // so when checking the outer Disjunction, we don't make a false positive
-  private disjunctionCheckedCaptureGroups = new Set<unknown>();
+  /** The names of the groups in the current Alternative, with their positions. */
+  private alternativeGroupNames = new Map<string, number>();
+
+  // EE: It is a Syntax Error if Pattern contains two distinct GroupSpecifiers x and y such that the CapturingGroupName of x is the CapturingGroupName of y and such that MightBothParticipate(x, y) is true.
+  private declareGroupName(name: string, position: number) {
+    if (this.alternativeGroupNames.has(name)) {
+      this.raise(Throw.SyntaxError('Duplicated capture group $1', JSON.stringify(name)), position);
+    }
+    this.alternativeGroupNames.set(name, position);
+  }
 
   // Disjunction ::
   //   Alternative
   //   Alternative `|` Disjunction
   private parseDisjunction(): ParseNode.RegExp.Disjunction {
-    const beforeCaptureGroups = this.capturingGroups.length;
-    const Alternative = this.parseAlternative();
-    const node: Mutable<ParseNode.RegExp.Disjunction> = {
-      type: 'Disjunction',
-      Alternative,
-      Disjunction: undefined,
-    };
-    const afterAlternativeCaptureGroups = this.capturingGroups.length;
-    if (this.eat('|')) {
-      node.Disjunction = this.parseDisjunction();
-    }
-    // EE: It is a Syntax Error if Pattern contains two distinct GroupSpecifiers x and y such that the CapturingGroupName of x is the CapturingGroupName of y and such that MightBothParticipate(x, y) is true.
-    const alternativeSeenNameGroups = new Set();
-    this.capturingGroups.slice(beforeCaptureGroups, afterAlternativeCaptureGroups).forEach((x) => {
-      if (this.disjunctionCheckedCaptureGroups.has(x)) {
-        return;
-      }
-      if (x.GroupName) {
-        if (alternativeSeenNameGroups.has(x.GroupName)) {
-          this.raise(Throw.SyntaxError('Duplicated capture group $1', JSON.stringify(x.GroupName)), x.position);
-        }
-        alternativeSeenNameGroups.add(x.GroupName);
-      }
-      this.disjunctionCheckedCaptureGroups.add(x);
-    });
+    const outerGroupNames = this.alternativeGroupNames;
+    const groupNames = new Map<string, number>();
 
-    const disjunctionSeenNameGroups = new Set();
-    this.capturingGroups.slice(afterAlternativeCaptureGroups).forEach((x) => {
-      if (this.disjunctionCheckedCaptureGroups.has(x)) {
-        return;
+    const parseAlternatives = (): ParseNode.RegExp.Disjunction => {
+      // The same name can be used in different alternatives of a Disjunction, because only one of them can participate.
+      this.alternativeGroupNames = new Map();
+      const node: Mutable<ParseNode.RegExp.Disjunction> = {
+        type: 'Disjunction',
+        Alternative: this.parseAlternative(),
+        Disjunction: undefined,
+      };
+      this.alternativeGroupNames.forEach((position, name) => groupNames.set(name, position));
+      if (this.eat('|')) {
+        node.Disjunction = parseAlternatives();
       }
-      if (x.GroupName) {
-        if (disjunctionSeenNameGroups.has(x.GroupName)) {
-          this.raise(Throw.SyntaxError('Duplicated capture group $1', JSON.stringify(x.GroupName)), x.position);
-        }
-        disjunctionSeenNameGroups.add(x.GroupName);
-      }
-      this.disjunctionCheckedCaptureGroups.add(x);
-    });
+      return node;
+    };
+    const node = parseAlternatives();
+
+    // All names in this Disjunction can participate together with the rest of the Alternative that contains it.
+    this.alternativeGroupNames = outerGroupNames;
+    groupNames.forEach((position, name) => this.declareGroupName(name, position));
     return node;
   }
-
 
   // Alternative ::
   //   [empty]
@@ -434,6 +423,7 @@ export class RegExpParser {
           const name = this.parseGroupName();
           // Push before parsing the Disjunction: groups are numbered by their left parentheses.
           this.capturingGroups.push({ GroupName: name, position: groupNamePos });
+          this.declareGroupName(name, groupNamePos);
           node = {
             type: 'Atom',
             production: 'Group',

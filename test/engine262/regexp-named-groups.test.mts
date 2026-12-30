@@ -49,3 +49,26 @@ test('duplicate named groups are still checked', () => {
     JSON.stringify(r);
   `)).toEqual(['SyntaxError', 'ok', 'ok', 'ok']);
 });
+
+// https://tc39.es/ecma262/#sec-patterns-static-semantics-early-errors
+// Two groups can have the same name only if they are in different alternatives of a Disjunction.
+test.each([
+  '(?<a>x)(?<a>y)',
+  '(?:(?<a>x))(?<a>y)',
+  '(?<a>x)(?:(?<a>y))',
+  '(?<a>(?<a>x))',
+  '((?<a>x))((?<a>y))',
+  '(?=(?<a>x))(?<a>y)',
+  '(?:(?<a>x)|(?<a>y))(?<a>z)',
+  '(?<a>x)|(?:(?<a>y)|z)(?<a>z)',
+])('duplicate group names that can both participate are an early error: %s', (pattern) => {
+  expect(evaluate(`try { new RegExp(${JSON.stringify(pattern)}); '"valid"'; } catch (e) { JSON.stringify(e.name); }`))
+    .toBe('SyntaxError');
+});
+
+test('duplicate group names in different alternatives', () => {
+  expect(evaluate('JSON.stringify(/(?:(?<a>x)|(?<a>y))|(?<a>z)/.exec("z").groups)'))
+    .toEqual({ a: 'z' });
+  expect(evaluate('JSON.stringify(/((?<a>x)|(?<a>y))(?<b>z)|(?<b>.)(?<a>.)/.exec("yz").groups)'))
+    .toEqual({ a: 'y', b: 'z' });
+});
