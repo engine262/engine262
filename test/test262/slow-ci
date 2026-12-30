@@ -18,7 +18,6 @@ built-ins/decodeURI
 built-ins/encodeURI
 built-ins/encodeURIComponent
 built-ins/decodeURIComponent
-built-ins/String/prototype/repeat/empty-string-returns-empty.js
 built-ins/TypedArray/prototype/copyWithin/coerced-values-end-detached-prototype.js
 built-ins/TypedArray/prototype/copyWithin/coerced-values-end-detached.js
 built-ins/TypedArray/prototype/copyWithin/coerced-values-start-detached.js
