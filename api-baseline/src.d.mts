@@ -1987,6 +1987,10 @@ export declare abstract class ExpressionParser extends FunctionParser {
     private isParsingArrowParameterCandidate;
     parseExpression(): ParseNode.Expression;
     parseAssignmentExpression(): ParseNode.AssignmentExpressionOrHigher;
+    /** The target of a compound assignment, an update expression or an object rest property, which cannot be a pattern. */
+    validateSimpleAssignmentTarget(node: ParseNode): void;
+    /** `DestructuringAssignmentTarget Initializer?` */
+    private validateAssignmentElement;
     validateAssignmentTarget(node: ParseNode): void;
     parseYieldExpression(): ParseNode.YieldExpression;
     parseConditionalExpression(): ParseNode.ConditionalExpressionOrHigher;

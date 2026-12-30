@@ -168,7 +168,11 @@ export abstract class ExpressionParser extends FunctionParser {
       case Token.ASSIGN_NULLISH: {
         assignmentInfo.clear();
         const node = this.startNode<ParseNode.AssignmentExpression>(left);
-        this.validateAssignmentTarget(left);
+        if (this.test(Token.ASSIGN)) {
+          this.validateAssignmentTarget(left);
+        } else {
+          this.validateSimpleAssignmentTarget(left);
+        }
         node.LeftHandSideExpression = left;
         // NOTE: This cast isn't strictly sound as it depends on an expectation that `this.next.value` is correlated
         //       to `this.peek().type` which cannot be verified by the type system.
@@ -178,6 +182,24 @@ export abstract class ExpressionParser extends FunctionParser {
       }
       default:
         return left;
+    }
+  }
+
+  /** The target of a compound assignment, an update expression or an object rest property, which cannot be a pattern. */
+  validateSimpleAssignmentTarget(node: ParseNode) {
+    if (node.type === 'ObjectLiteral' || node.type === 'ArrayLiteral') {
+      this.addEarlyError(Throw.SyntaxError('Invalid assignment target'), node);
+    } else {
+      this.validateAssignmentTarget(node);
+    }
+  }
+
+  /** `DestructuringAssignmentTarget Initializer?` */
+  private validateAssignmentElement(node: ParseNode) {
+    if (node.type === 'AssignmentExpression' && node.AssignmentOperator === '=') {
+      this.validateAssignmentTarget(node.LeftHandSideExpression);
+    } else {
+      this.validateAssignmentTarget(node);
     }
   }
 
@@ -210,11 +232,7 @@ export abstract class ExpressionParser extends FunctionParser {
           if (p.type === 'SpreadElement' && (i !== node.ElementList.length - 1 || node.hasTrailingComma)) {
             this.addEarlyError(Throw.SyntaxError('Spread element must be last element'), p);
           }
-          if (p.type === 'AssignmentExpression') {
-            this.validateAssignmentTarget(p.LeftHandSideExpression);
-          } else {
-            this.validateAssignmentTarget(p);
-          }
+          this.validateAssignmentElement(p);
         });
         return;
       case 'ObjectLiteral':
@@ -227,10 +245,11 @@ export abstract class ExpressionParser extends FunctionParser {
         });
         return;
       case 'PropertyDefinition':
-        if (node.AssignmentExpression.type === 'AssignmentExpression') {
-          this.validateAssignmentTarget(node.AssignmentExpression.LeftHandSideExpression);
+        if (node.PropertyName) {
+          this.validateAssignmentElement(node.AssignmentExpression);
         } else {
-          this.validateAssignmentTarget(node.AssignmentExpression);
+          // AssignmentRestProperty : `...` DestructuringAssignmentTarget
+          this.validateSimpleAssignmentTarget(node.AssignmentExpression);
         }
         return;
       case 'Elision':
@@ -555,13 +574,13 @@ export abstract class ExpressionParser extends FunctionParser {
       node.operator = this.next().value as ParseNode.UpdateExpression['operator']; // NOTE: unsound cast
       node.LeftHandSideExpression = null;
       node.UnaryExpression = this.parseUnaryExpression();
-      this.validateAssignmentTarget(node.UnaryExpression);
+      this.validateSimpleAssignmentTarget(node.UnaryExpression);
       return this.finishNode(node, 'UpdateExpression');
     }
     const argument = this.parseLeftHandSideExpression();
     if (!this.peek().hadLineTerminatorBefore) {
       if (this.test(Token.INC) || this.test(Token.DEC)) {
-        this.validateAssignmentTarget(argument);
+        this.validateSimpleAssignmentTarget(argument);
         const node = this.startNode<ParseNode.UpdateExpression>(argument);
         node.operator = this.next().value as ParseNode.UpdateExpression['operator']; // NOTE: unsound cast
         node.LeftHandSideExpression = argument;
