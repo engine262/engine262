@@ -51,6 +51,12 @@ test('a relational operator after `#x in y`', () => {
   expect((result as NormalCompletion<Value>).Value).toEqual(Value('true,false,false false,true,false'));
 });
 
+// https://tc39.es/ecma262/#prod-MemberExpression
+test('new cannot be used with a super call', () => {
+  expect(parses('class A extends Object { constructor() { new super(); } }')).toBe(false);
+  expect(parses('class A extends Object { constructor() { new super.x(); } }')).toBe(true);
+});
+
 // https://tc39.es/ecma262/#sec-delete-operator-static-semantics-early-errors
 test.each([
   ['delete this?.#a', false],

@@ -781,6 +781,9 @@ export abstract class ExpressionParser extends FunctionParser {
     if (node.MemberExpression.type === 'OptionalExpression') {
       this.raise(Throw.SyntaxError('Unexpected token'));
     }
+    if (node.MemberExpression.type === 'SuperCall') {
+      this.unexpected(node.MemberExpression);
+    }
     if (this.test(Token.LPAREN)) {
       node.Arguments = this.parseArguments().Arguments;
     } else {
