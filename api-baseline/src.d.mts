@@ -5831,7 +5831,9 @@ export declare class RegExpParser {
     private next;
     private expect;
     parsePattern(): ParseNode.RegExp.Pattern;
-    private disjunctionCheckedCaptureGroups;
+    /** The names of the groups in the current Alternative, with their positions. */
+    private alternativeGroupNames;
+    private declareGroupName;
     private parseDisjunction;
     private parseAlternative;
     private parseTerm;
