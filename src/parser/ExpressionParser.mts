@@ -406,6 +406,7 @@ export abstract class ExpressionParser extends FunctionParser {
   }
 
   parseRelationalExpression(): ParseNode.RelationalExpressionOrHigher {
+    let result: ParseNode.RelationalExpressionOrHigher;
     if (this.scope.hasIn() && this.test(Token.PRIVATE_IDENTIFIER)) {
       const PrivateIdentifier = this.parsePrivateIdentifier();
       this.scope.checkUndefinedPrivate(PrivateIdentifier);
@@ -414,9 +415,10 @@ export abstract class ExpressionParser extends FunctionParser {
       this.expect(Token.IN);
       node.operator = 'in';
       node.ShiftExpression = this.parseShiftExpression();
-      return this.finishNode(node, 'RelationalExpression');
+      result = this.finishNode(node, 'RelationalExpression');
+    } else {
+      result = this.parseShiftExpression();
     }
-    let result: ParseNode.RelationalExpressionOrHigher = this.parseShiftExpression();
     const operators: Token[] = [Token.LT, Token.GT, Token.LTE, Token.GTE, Token.INSTANCEOF];
     if (this.scope.hasIn()) operators.push(Token.IN);
     while (operators.includes(this.peek().type)) {
@@ -512,7 +514,8 @@ export abstract class ExpressionParser extends FunctionParser {
             if (this.isStrictMode() && target.type === 'IdentifierReference') {
               this.addEarlyError(Throw.SyntaxError('Cannot delete an identifier in strict mode'), target);
             }
-            if (target.type === 'MemberExpression' && target.PrivateIdentifier) {
+            const reference = target.type === 'OptionalExpression' ? target.OptionalChain : target;
+            if ((reference.type === 'MemberExpression' || reference.type === 'OptionalChain') && reference.PrivateIdentifier) {
               this.addEarlyError(Throw.SyntaxError('Cannot delete private names'), target);
             }
           }
@@ -1187,6 +1190,9 @@ export abstract class ExpressionParser extends FunctionParser {
             buffer = '';
             this.next();
             ExpressionList.push(this.parseExpression());
+            if (!this.test(Token.RBRACE)) {
+              this.unexpected();
+            }
             break;
           }
           buffer += c;
