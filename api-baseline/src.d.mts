@@ -1984,7 +1984,6 @@ export declare abstract class ExpressionParser extends FunctionParser {
     abstract feature(name: Feature): boolean;
     protected getLocation(inheritStart?: ParseNode.BaseParseNode): Location_2;
     protected markLocationEnd(node: Pick<ParseNode.Unfinished, 'location'>): Pick<ParseNode.Unfinished<ParseNode>, "location">;
-    private isParsingArrowParameterCandidate;
     parseExpression(): ParseNode.Expression;
     parseAssignmentExpression(): ParseNode.AssignmentExpressionOrHigher;
     validateAssignmentTarget(node: ParseNode): void;
@@ -2003,6 +2002,7 @@ export declare abstract class ExpressionParser extends FunctionParser {
     parseMultiplicativeExpression(): ParseNode.MultiplicativeExpressionOrHigher;
     parseExponentiationExpression(): ParseNode.ExponentiationExpressionOrHigher;
     parseUnaryExpression(): ParseNode.UnaryExpressionOrHigher;
+    validateAwaitInStaticBlock(): void;
     parseAwaitExpression(): ParseNode.AwaitExpression;
     parseUpdateExpression(): ParseNode.UpdateExpressionOrHigher;
     parseLeftHandSideExpression(allowCalls?: boolean): ParseNode.LeftHandSideExpression;
@@ -2110,7 +2110,9 @@ export declare enum Flag {
     in = 256,
     default = 512,
     module = 1024,
-    classStaticBlock = 2048
+    classStaticBlock = 2048,
+    /** Directly in a class static block, where `await` is a keyword but an AwaitExpression is an early error. */
+    noAwaitExpression = 4096
 }
 
 /** https://tc39.es/ecma262/#sec-static-semantics-flagtext */
@@ -6026,8 +6028,6 @@ export declare class Scope {
     labels: Label[];
     readonly arrowInfoStack: (ArrowInfo | null)[];
     readonly assignmentInfoStack: AssignmentInfo[];
-    private arrowParameterCandidateDepth;
-    private arrowBodyDepth;
     readonly exports: Set<string>;
     readonly undefinedExports: Map<string, ParseNode.ModuleExportName>;
     privateScope: PrivateScopeInfo | undefined;
@@ -6044,14 +6044,9 @@ export declare class Scope {
     hasIn(): boolean;
     inParameters(): boolean;
     inClassStaticBlock(): boolean;
+    isAwaitExpressionDisallowed(): boolean;
     isDefault(): boolean;
     isModule(): boolean;
-    inArrowParameterCandidate(): boolean;
-    enterArrowParameterCandidate(): void;
-    exitArrowParameterCandidate(): void;
-    inArrowBody(): boolean;
-    enterArrowBody(): void;
-    exitArrowBody(): void;
     with<R>(flags: ScopeFlagSetters, f: () => R): R;
     pushArrowInfo(isAsync?: boolean): void;
     popArrowInfo(): ArrowInfo;
@@ -6075,6 +6070,8 @@ export declare type ScopeFlagSetters = {
     readonly variableFunctions?: boolean;
     readonly private?: boolean;
     readonly label?: LabelType | 'boundary';
+    /** The code is not part of the arrow parameters around it, e.g. a function body in a default value. */
+    readonly arrowInfo?: 'boundary';
     readonly strict?: boolean;
 };
 

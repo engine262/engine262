@@ -187,6 +187,7 @@ export abstract class StatementParser extends ExpressionParser {
   //   `await` [no LineTerminator here] `using` [no LineTerminator here] BindingList `;`
   parseAwaitUsingDeclaration(): ParseNode.AwaitUsingDeclaration {
     const node = this.startNode<ParseNode.AwaitUsingDeclaration>();
+    this.validateAwaitInStaticBlock();
     this.expect(Token.AWAIT);
     if (this.peek().hadLineTerminatorBefore) this.unexpected();
     this.expect('using');
@@ -603,6 +604,9 @@ export abstract class StatementParser extends ExpressionParser {
       const node = this.startNode<ParseNode.ForStatement | ParseNode.ForInOfStatement>();
       this.expect(Token.FOR);
       const isAwait = this.scope.hasAwait() && this.eat(Token.AWAIT);
+      if (isAwait) {
+        this.validateAwaitInStaticBlock();
+      }
       if (isAwait && !this.scope.hasReturn()) {
         this.state.hasTopLevelAwait = true;
       }
@@ -672,6 +676,7 @@ export abstract class StatementParser extends ExpressionParser {
           | ParseNode.ForDeclaration_AwaitUsing
         >();
         if (isAwaitUsingDeclaration) {
+          this.validateAwaitInStaticBlock();
           this.expect(Token.AWAIT);
           if (this.peek().hadLineTerminatorBefore) this.unexpected();
           this.expect('using');

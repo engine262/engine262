@@ -18,6 +18,8 @@ export enum Flag {
   default = 1 << 9,
   module = 1 << 10,
   classStaticBlock = 1 << 11,
+  /** Directly in a class static block, where `await` is a keyword but an AwaitExpression is an early error. */
+  noAwaitExpression = 1 << 12,
 }
 
 export interface DeclarationInfo {
@@ -128,6 +130,8 @@ export type ScopeFlagSetters =
     readonly variableFunctions?: boolean;
     readonly private?: boolean;
     readonly label?: LabelType | 'boundary';
+    /** The code is not part of the arrow parameters around it, e.g. a function body in a default value. */
+    readonly arrowInfo?: 'boundary';
     readonly strict?: boolean;
   };
 
@@ -184,10 +188,6 @@ export class Scope {
 
   readonly assignmentInfoStack: AssignmentInfo[] = [];
 
-  private arrowParameterCandidateDepth = 0;
-
-  private arrowBodyDepth = 0;
-
   readonly exports = new Set<string>();
 
   readonly undefinedExports = new Map<string, ParseNode.ModuleExportName>();
@@ -242,36 +242,16 @@ export class Scope {
     return (this.flags & Flag.classStaticBlock) !== 0;
   }
 
+  isAwaitExpressionDisallowed() {
+    return (this.flags & Flag.noAwaitExpression) !== 0;
+  }
+
   isDefault() {
     return (this.flags & Flag.default) !== 0;
   }
 
   isModule() {
     return (this.flags & Flag.module) !== 0;
-  }
-
-  inArrowParameterCandidate() {
-    return this.arrowParameterCandidateDepth > 0;
-  }
-
-  enterArrowParameterCandidate() {
-    this.arrowParameterCandidateDepth += 1;
-  }
-
-  exitArrowParameterCandidate() {
-    this.arrowParameterCandidateDepth -= 1;
-  }
-
-  inArrowBody() {
-    return this.arrowBodyDepth > 0;
-  }
-
-  enterArrowBody() {
-    this.arrowBodyDepth += 1;
-  }
-
-  exitArrowBody() {
-    this.arrowBodyDepth -= 1;
   }
 
   with<R>(flags: ScopeFlagSetters, f: () => R) {
@@ -312,6 +292,10 @@ export class Scope {
       this.labels.push({ type: flags.label });
     }
 
+    if (flags.arrowInfo === 'boundary') {
+      this.arrowInfoStack.push(null);
+    }
+
     const oldStrict = this.parser.state.strict;
     if (flags.strict === true) {
       this.parser.state.strict = true;
@@ -320,6 +304,10 @@ export class Scope {
     }
 
     const r = f();
+
+    if (flags.arrowInfo === 'boundary') {
+      this.arrowInfoStack.pop();
+    }
 
     if (flags.label === 'boundary') {
       this.labels = oldLabels;
